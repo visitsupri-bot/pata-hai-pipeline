@@ -1,0 +1,2934 @@
+[
+  {
+    "id": "agri",
+    "name": "Agri & Food",
+    "color": "#10b981",
+    "icon": "📦",
+    "items": [
+      {
+        "name": "Wheat",
+        "value": "$65 Billion",
+        "volume": "210 Million Tons",
+        "transport": "Bulk grain carriers",
+        "brief": "Vital caloric staple underpinning bread and feed across the Middle East and Mediterranean. Geopolitically sensitive corridor.",
+        "exporters": [
+          {
+            "country": "Russia",
+            "shareLabel": "30% share",
+            "destinations": [
+              "Egypt",
+              "Turkey",
+              "NorthAfrica",
+              "Nigeria"
+            ]
+          },
+          {
+            "country": "USA",
+            "shareLabel": "13% share",
+            "destinations": [
+              "Mexico",
+              "Japan",
+              "Colombia",
+              "MiddleEast"
+            ]
+          },
+          {
+            "country": "Canada",
+            "shareLabel": "13% share",
+            "destinations": [
+              "Japan",
+              "SouthKorea",
+              "Bangladesh",
+              "Europe"
+            ]
+          },
+          {
+            "country": "Australia",
+            "shareLabel": "12% share",
+            "destinations": [
+              "Indonesia",
+              "Thailand",
+              "Vietnam",
+              "Japan"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Soybeans",
+        "value": "$80 Billion",
+        "volume": "165 Million Tons",
+        "transport": "Handymax / Panamax bulkers",
+        "brief": "Primary global animal feed and oil source. South American shipments feed massive transpacific lanes toward East Asia.",
+        "exporters": [
+          {
+            "country": "Brazil",
+            "shareLabel": "50% share",
+            "destinations": [
+              "China",
+              "Europe",
+              "SoutheastAsia",
+              "Egypt"
+            ]
+          },
+          {
+            "country": "USA",
+            "shareLabel": "31% share",
+            "destinations": [
+              "China",
+              "Mexico",
+              "Japan",
+              "SouthKorea"
+            ]
+          },
+          {
+            "country": "Argentina",
+            "shareLabel": "13% share",
+            "destinations": [
+              "China",
+              "Vietnam",
+              "Europe",
+              "Egypt"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Corn (Maize)",
+        "value": "$45 Billion",
+        "volume": "180 Million Tons",
+        "transport": "Panamax bulk carriers",
+        "brief": "Dominant feed grain and industrial feedstock. High-volume corridors traverse the Gulf of Mexico toward Asia and Latin America.",
+        "exporters": [
+          {
+            "country": "USA",
+            "shareLabel": "27% share",
+            "destinations": [
+              "Mexico",
+              "Japan",
+              "SouthKorea",
+              "Egypt"
+            ]
+          },
+          {
+            "country": "Brazil",
+            "shareLabel": "21% share",
+            "destinations": [
+              "China",
+              "Vietnam",
+              "NorthAfrica",
+              "SoutheastAsia"
+            ]
+          },
+          {
+            "country": "Ukraine",
+            "shareLabel": "14% share",
+            "destinations": [
+              "Europe",
+              "China",
+              "Egypt",
+              "Turkey"
+            ]
+          },
+          {
+            "country": "Argentina",
+            "shareLabel": "14% share",
+            "destinations": [
+              "Vietnam",
+              "Japan",
+              "SouthKorea",
+              "Egypt"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Rice",
+        "value": "$32 Billion",
+        "volume": "55 Million Tons",
+        "transport": "Container / dry bulk",
+        "brief": "Caloric foundation for billions. Supply corridors are highly sensitive to domestic export bans in major Asian producers.",
+        "exporters": [
+          {
+            "country": "India",
+            "shareLabel": "40% share",
+            "destinations": [
+              "WestAfrica",
+              "SoutheastAsia",
+              "MiddleEast",
+              "Egypt"
+            ]
+          },
+          {
+            "country": "Thailand",
+            "shareLabel": "17% share",
+            "destinations": [
+              "China",
+              "Japan",
+              "WestAfrica",
+              "MiddleEast"
+            ]
+          },
+          {
+            "country": "Vietnam",
+            "shareLabel": "14% share",
+            "destinations": [
+              "Philippines",
+              "China",
+              "WestAfrica",
+              "Indonesia"
+            ]
+          },
+          {
+            "country": "Pakistan",
+            "shareLabel": "8% share",
+            "destinations": [
+              "China",
+              "MiddleEast",
+              "NorthAfrica",
+              "Tanzania"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Coffee Beans",
+        "value": "$35 Billion",
+        "volume": "10 Million Tons",
+        "transport": "Dry cargo container units",
+        "brief": "High-value cash crop grown in tropical highlands. Roasting and packed premium value additions occur in Western markets.",
+        "exporters": [
+          {
+            "country": "Brazil",
+            "shareLabel": "35% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "Italy",
+              "Japan"
+            ]
+          },
+          {
+            "country": "Vietnam",
+            "shareLabel": "18% share",
+            "destinations": [
+              "Germany",
+              "USA",
+              "Japan",
+              "Italy"
+            ]
+          },
+          {
+            "country": "Colombia",
+            "shareLabel": "8% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "Japan",
+              "France"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cocoa Beans",
+        "value": "$12 Billion",
+        "volume": "4.8 Million Tons",
+        "transport": "Standard dry containers",
+        "brief": "Highly concentrated West African production feeds the giant confectionery and chocolate processing clusters in Europe and USA.",
+        "exporters": [
+          {
+            "country": "CoteIvoire",
+            "shareLabel": "44% share",
+            "destinations": [
+              "Germany",
+              "Netherlands",
+              "Belgium",
+              "USA"
+            ]
+          },
+          {
+            "country": "Ghana",
+            "shareLabel": "17% share",
+            "destinations": [
+              "Netherlands",
+              "Germany",
+              "UK",
+              "USA"
+            ]
+          },
+          {
+            "country": "Ecuador",
+            "shareLabel": "6% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "Netherlands",
+              "Japan"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Fresh & Frozen Beef",
+        "value": "$50 Billion",
+        "volume": "11 Million Tons",
+        "transport": "Refrigerated reefer containers",
+        "brief": "Transported strictly under cold chain protocols. SURG of import demand from East Asian middle classes drives premium freight corridors.",
+        "exporters": [
+          {
+            "country": "Brazil",
+            "shareLabel": "27% share",
+            "destinations": [
+              "China",
+              "USA",
+              "Egypt",
+              "Russia"
+            ]
+          },
+          {
+            "country": "USA",
+            "shareLabel": "13% share",
+            "destinations": [
+              "Japan",
+              "SouthKorea",
+              "Canada",
+              "Mexico"
+            ]
+          },
+          {
+            "country": "Australia",
+            "shareLabel": "12% share",
+            "destinations": [
+              "Japan",
+              "China",
+              "SouthKorea",
+              "USA"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Dairy Products",
+        "value": "$60 Billion",
+        "volume": "85 Million Tons",
+        "transport": "Reefers & aseptic liquid tankers",
+        "brief": "Milk powders, cheese, and whey processed in key agricultural powers and exported to densely populated urban centers.",
+        "exporters": [
+          {
+            "country": "NewZealand",
+            "shareLabel": "32% share",
+            "destinations": [
+              "China",
+              "SoutheastAsia",
+              "MiddleEast",
+              "Algeria"
+            ]
+          },
+          {
+            "country": "Germany",
+            "shareLabel": "11% share",
+            "destinations": [
+              "China",
+              "Algeria",
+              "MiddleEast",
+              "USA"
+            ]
+          },
+          {
+            "country": "USA",
+            "shareLabel": "11% share",
+            "destinations": [
+              "Mexico",
+              "SouthKorea",
+              "Japan",
+              "China"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Olive Oil",
+        "value": "$10 Billion",
+        "volume": "3.5 Million Tons",
+        "transport": "Flexitanks & bottled cargo",
+        "brief": "Premium culinary product highly concentrated in the Mediterranean basin. Subject to weather-driven crop yield spikes.",
+        "exporters": [
+          {
+            "country": "Spain",
+            "shareLabel": "40% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "Italy",
+              "China"
+            ]
+          },
+          {
+            "country": "Italy",
+            "shareLabel": "17% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "France",
+              "Japan"
+            ]
+          },
+          {
+            "country": "Greece",
+            "shareLabel": "15% share",
+            "destinations": [
+              "Germany",
+              "Italy",
+              "USA",
+              "Australia"
+            ]
+          },
+          {
+            "country": "Tunisia",
+            "shareLabel": "8% share",
+            "destinations": [
+              "Italy",
+              "Spain",
+              "France",
+              "USA"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Sunflower Oil",
+        "value": "$8 Billion",
+        "volume": "24 Million Tons",
+        "transport": "Chemical parcel tankers",
+        "brief": "Crucial edible vegetable oil. Black Sea transport corridors are vital for Asian and European consumption.",
+        "exporters": [
+          {
+            "country": "Ukraine",
+            "shareLabel": "47% share",
+            "destinations": [
+              "India",
+              "Europe",
+              "Egypt",
+              "Turkey"
+            ]
+          },
+          {
+            "country": "Russia",
+            "shareLabel": "24% share",
+            "destinations": [
+              "India",
+              "Turkey",
+              "China",
+              "Egypt"
+            ]
+          },
+          {
+            "country": "Argentina",
+            "shareLabel": "8% share",
+            "destinations": [
+              "India",
+              "China",
+              "Europe",
+              "Egypt"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Sesame Oil & Seeds",
+        "value": "$4 Billion",
+        "volume": "1.5 Million Tons",
+        "transport": "Dry bulk containerized bags",
+        "brief": "Nutritious seed and oil staple spanning East African farming corridors and feeding processing hubs in East Asia.",
+        "exporters": [
+          {
+            "country": "Sudan",
+            "shareLabel": "18% share",
+            "destinations": [
+              "China",
+              "Japan",
+              "SouthKorea",
+              "SaudiArabia"
+            ]
+          },
+          {
+            "country": "India",
+            "shareLabel": "21% share",
+            "destinations": [
+              "China",
+              "Japan",
+              "USA",
+              "Germany"
+            ]
+          },
+          {
+            "country": "Myanmar",
+            "shareLabel": "9% share",
+            "destinations": [
+              "China",
+              "Japan",
+              "Singapore",
+              "Thailand"
+            ]
+          },
+          {
+            "country": "Nigeria",
+            "shareLabel": "8% share",
+            "destinations": [
+              "Japan",
+              "China",
+              "SouthKorea",
+              "Germany"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Seafood (Salmon, Shrimp & Tuna)",
+        "value": "$150 Billion",
+        "volume": "160 Million Tons",
+        "transport": "Air express + reefer fleets",
+        "brief": "High-value cold chain. Premium fresh salmon flies overland, while processed varieties ship in frozen reefer containers.",
+        "exporters": [
+          {
+            "country": "Norway",
+            "shareLabel": "28% share",
+            "destinations": [
+              "USA",
+              "France",
+              "Japan",
+              "Poland"
+            ]
+          },
+          {
+            "country": "China",
+            "shareLabel": "18% share",
+            "destinations": [
+              "Japan",
+              "USA",
+              "SouthKorea",
+              "Germany"
+            ]
+          },
+          {
+            "country": "Ecuador",
+            "shareLabel": "8% share",
+            "destinations": [
+              "USA",
+              "Europe",
+              "Japan",
+              "China"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "energy",
+    "name": "Energy & Fuels",
+    "color": "#f59e0b",
+    "icon": "📦",
+    "items": [
+      {
+        "name": "Crude Oil",
+        "value": "$1.2 Trillion",
+        "volume": "45 Million bbl/day",
+        "transport": "VLCC supertankers",
+        "brief": "The fundamental engine of transport and petrochemicals. Moves via critical ocean chokepoints and pipeline links.",
+        "exporters": [
+          {
+            "country": "SaudiArabia",
+            "shareLabel": "13% share",
+            "destinations": [
+              "China",
+              "Japan",
+              "India",
+              "SouthKorea"
+            ]
+          },
+          {
+            "country": "Russia",
+            "shareLabel": "11% share",
+            "destinations": [
+              "China",
+              "India",
+              "Turkey",
+              "Egypt"
+            ]
+          },
+          {
+            "country": "Iraq",
+            "shareLabel": "9% share",
+            "destinations": [
+              "China",
+              "India",
+              "SouthKorea",
+              "Italy"
+            ]
+          },
+          {
+            "country": "UAE",
+            "shareLabel": "7% share",
+            "destinations": [
+              "Japan",
+              "India",
+              "China",
+              "SouthKorea"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "LNG (Liquefied Nat. Gas)",
+        "value": "$250 Billion",
+        "volume": "400 Million Tons",
+        "transport": "Cryogenic gas tankers",
+        "brief": "Natural gas cooled to -162°C to shrink volume 600-fold. Vital transition fuel for power generation.",
+        "exporters": [
+          {
+            "country": "Qatar",
+            "shareLabel": "22% share",
+            "destinations": [
+              "Japan",
+              "SouthKorea",
+              "India",
+              "Europe"
+            ]
+          },
+          {
+            "country": "Australia",
+            "shareLabel": "21% share",
+            "destinations": [
+              "Japan",
+              "China",
+              "SouthKorea",
+              "Taiwan"
+            ]
+          },
+          {
+            "country": "USA",
+            "shareLabel": "12% share",
+            "destinations": [
+              "Europe",
+              "Japan",
+              "China",
+              "SouthKorea"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Thermal Coal",
+        "value": "$180 Billion",
+        "volume": "1.3 Billion Tons",
+        "transport": "Capesize bulk carriers",
+        "brief": "Heavy dry bulk logistics. Declining in Western economies but heavily traded inside developing Asia's power grids.",
+        "exporters": [
+          {
+            "country": "Australia",
+            "shareLabel": "29% share",
+            "destinations": [
+              "India",
+              "Japan",
+              "SouthKorea",
+              "Taiwan"
+            ]
+          },
+          {
+            "country": "Indonesia",
+            "shareLabel": "25% share",
+            "destinations": [
+              "China",
+              "India",
+              "Japan",
+              "SouthKorea"
+            ]
+          },
+          {
+            "country": "Russia",
+            "shareLabel": "15% share",
+            "destinations": [
+              "China",
+              "Japan",
+              "SouthKorea",
+              "India"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Uranium Ore",
+        "value": "$10 Billion",
+        "volume": "60,000 Tons",
+        "transport": "Secure armored transport",
+        "brief": "Extremely high-density radioactive material. Strictly monitored under global nuclear treaty supply lanes.",
+        "exporters": [
+          {
+            "country": "Kazakhstan",
+            "shareLabel": "43% share",
+            "destinations": [
+              "USA",
+              "France",
+              "China",
+              "SouthKorea"
+            ]
+          },
+          {
+            "country": "Canada",
+            "shareLabel": "15% share",
+            "destinations": [
+              "USA",
+              "France",
+              "Japan",
+              "SouthKorea"
+            ]
+          },
+          {
+            "country": "Namibia",
+            "shareLabel": "11% share",
+            "destinations": [
+              "France",
+              "China",
+              "USA",
+              "UK"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Refined Petroleum Products",
+        "value": "$750 Billion",
+        "volume": "25 Million bbl/day",
+        "transport": "Product tankers",
+        "brief": "Gasoline, diesel, and aviation fuels processed at mega-refineries and distributed to regional consumers.",
+        "exporters": [
+          {
+            "country": "USA",
+            "shareLabel": "14% share",
+            "destinations": [
+              "Mexico",
+              "Brazil",
+              "Chile",
+              "Netherlands"
+            ]
+          },
+          {
+            "country": "Russia",
+            "shareLabel": "11% share",
+            "destinations": [
+              "Turkey",
+              "China",
+              "India",
+              "Algeria"
+            ]
+          },
+          {
+            "country": "SaudiArabia",
+            "shareLabel": "9% share",
+            "destinations": [
+              "Japan",
+              "India",
+              "China",
+              "Singapore"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Lithium-ion Batteries",
+        "value": "$95 Billion",
+        "volume": "750 GWh/yr",
+        "transport": "Hazmat containerized shipping",
+        "brief": "Crucial clean energy core. Strict dangerous goods transport rules apply due to chemical thermal runaway risks.",
+        "exporters": [
+          {
+            "country": "China",
+            "shareLabel": "72% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "Japan",
+              "SouthKorea"
+            ]
+          },
+          {
+            "country": "SouthKorea",
+            "shareLabel": "12% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "Japan",
+              "China"
+            ]
+          },
+          {
+            "country": "Japan",
+            "shareLabel": "10% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "Thailand",
+              "UK"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Solar PV Panels",
+        "value": "$55 Billion",
+        "volume": "320 GW/yr",
+        "transport": "High-cube container packs",
+        "brief": "Crystalline silicon solar cells shipped worldwide to meet international renewable energy deployment curves.",
+        "exporters": [
+          {
+            "country": "China",
+            "shareLabel": "85% share",
+            "destinations": [
+              "Europe",
+              "USA",
+              "Brazil",
+              "India"
+            ]
+          },
+          {
+            "country": "Vietnam",
+            "shareLabel": "4% share",
+            "destinations": [
+              "USA",
+              "Japan",
+              "Netherlands",
+              "Australia"
+            ]
+          },
+          {
+            "country": "Malaysia",
+            "shareLabel": "4% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "Japan",
+              "Australia"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Wind Turbine Components",
+        "value": "$28 Billion",
+        "volume": "85 GW/yr",
+        "transport": "Oversized heavy-lift vessels",
+        "brief": "Gigantic turbine blades and generators require custom sea logistics, specialist ports, and road permits.",
+        "exporters": [
+          {
+            "country": "China",
+            "shareLabel": "60% share",
+            "destinations": [
+              "USA",
+              "Brazil",
+              "Europe",
+              "Australia"
+            ]
+          },
+          {
+            "country": "Germany",
+            "shareLabel": "15% share",
+            "destinations": [
+              "UK",
+              "Netherlands",
+              "Denmark",
+              "USA"
+            ]
+          },
+          {
+            "country": "Denmark",
+            "shareLabel": "7% share",
+            "destinations": [
+              "UK",
+              "Germany",
+              "Netherlands",
+              "USA"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Green Hydrogen / Ammonia",
+        "value": "$8 Billion",
+        "volume": "18 Million Tons",
+        "transport": "Pressurized chemical tankers",
+        "brief": "Zero-carbon synthetic fuel of the future. Mostly synthesized as ammonia for safe long-distance sea shipping.",
+        "exporters": [
+          {
+            "country": "Australia",
+            "shareLabel": "35% share",
+            "destinations": [
+              "Japan",
+              "SouthKorea",
+              "Singapore",
+              "Europe"
+            ]
+          },
+          {
+            "country": "Chile",
+            "shareLabel": "20% share",
+            "destinations": [
+              "Germany",
+              "Japan",
+              "Netherlands",
+              "USA"
+            ]
+          },
+          {
+            "country": "SaudiArabia",
+            "shareLabel": "15% share",
+            "destinations": [
+              "Japan",
+              "Germany",
+              "SouthKorea",
+              "UK"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cross-border Electricity",
+        "value": "$38 Billion",
+        "volume": "450 TWh/yr",
+        "transport": "High-voltage grids (HVDC)",
+        "brief": "Instantaneous physical power flows via continental scale transmission grids and undersea DC connectors.",
+        "exporters": [
+          {
+            "country": "Canada",
+            "shareLabel": "65% share",
+            "destinations": [
+              "USA"
+            ]
+          },
+          {
+            "country": "Norway",
+            "shareLabel": "18% share",
+            "destinations": [
+              "Germany",
+              "Netherlands",
+              "UK",
+              "Denmark"
+            ]
+          },
+          {
+            "country": "France",
+            "shareLabel": "11% share",
+            "destinations": [
+              "UK",
+              "Spain",
+              "Germany",
+              "Italy"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Wood Pellets & Biomass",
+        "value": "$15 Billion",
+        "volume": "120 Million Tons",
+        "transport": "Dry bulk cargo hold",
+        "brief": "Pellets of organic wood residue destined for thermal stations replacing coal with renewable biomass imports.",
+        "exporters": [
+          {
+            "country": "Canada",
+            "shareLabel": "23% share",
+            "destinations": [
+              "UK",
+              "Japan",
+              "Netherlands",
+              "Belgium"
+            ]
+          },
+          {
+            "country": "Vietnam",
+            "shareLabel": "15% share",
+            "destinations": [
+              "Japan",
+              "SouthKorea",
+              "Denmark",
+              "Germany"
+            ]
+          },
+          {
+            "country": "USA",
+            "shareLabel": "11% share",
+            "destinations": [
+              "UK",
+              "Netherlands",
+              "Belgium",
+              "Japan"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Petcoke & Bitumen",
+        "value": "$22 Billion",
+        "volume": "90 Million Tons",
+        "transport": "Heated chemical bulk",
+        "brief": "Heavy-refinery residues. Petcoke is solid carbon fuel, while heavy bitumen requires heated holds to maintain liquid form.",
+        "exporters": [
+          {
+            "country": "USA",
+            "shareLabel": "38% share",
+            "destinations": [
+              "India",
+              "Turkey",
+              "China",
+              "Philippines"
+            ]
+          },
+          {
+            "country": "Canada",
+            "shareLabel": "18% share",
+            "destinations": [
+              "India",
+              "China",
+              "Netherlands",
+              "Japan"
+            ]
+          },
+          {
+            "country": "SaudiArabia",
+            "shareLabel": "12% share",
+            "destinations": [
+              "India",
+              "China",
+              "SouthKorea",
+              "Japan"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metals",
+    "name": "Metals & Minerals",
+    "color": "#64748b",
+    "icon": "📦",
+    "items": [
+      {
+        "name": "Iron Ore",
+        "value": "$130 Billion",
+        "volume": "1.5 Billion Tons",
+        "transport": "Capesize bulkers (180k+ DWT)",
+        "brief": "Highest volume dry cargo in seaborne trade. Feeds international blast furnaces producing primary steel.",
+        "exporters": [
+          {
+            "country": "Australia",
+            "shareLabel": "55% share",
+            "destinations": [
+              "China",
+              "Japan",
+              "SouthKorea",
+              "Taiwan"
+            ]
+          },
+          {
+            "country": "Brazil",
+            "shareLabel": "26% share",
+            "destinations": [
+              "China",
+              "Japan",
+              "Germany",
+              "SouthKorea"
+            ]
+          },
+          {
+            "country": "SouthAfrica",
+            "shareLabel": "4% share",
+            "destinations": [
+              "China",
+              "SouthKorea",
+              "Japan",
+              "Germany"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Copper Ore & Concentrate",
+        "value": "$140 Billion",
+        "volume": "24 Million Tons",
+        "transport": "Heavily braced bulk holds",
+        "brief": "Electrification's ultimate backbone. Chile and Peru control South America's immense metallic mining arcs.",
+        "exporters": [
+          {
+            "country": "Chile",
+            "shareLabel": "27% share",
+            "destinations": [
+              "China",
+              "Germany",
+              "Japan",
+              "India"
+            ]
+          },
+          {
+            "country": "Peru",
+            "shareLabel": "11% share",
+            "destinations": [
+              "China",
+              "Japan",
+              "Germany",
+              "India"
+            ]
+          },
+          {
+            "country": "DRC",
+            "shareLabel": "8% share",
+            "destinations": [
+              "China",
+              "Japan",
+              "Germany",
+              "India"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Bauxite & Alumina",
+        "value": "$18 Billion",
+        "volume": "350 Million Tons",
+        "transport": "Supramax bulk carriers",
+        "brief": "Raw material for primary aluminum smelting. Complex refining chains run from West Africa to global smelting hubs.",
+        "exporters": [
+          {
+            "country": "Australia",
+            "shareLabel": "30% share",
+            "destinations": [
+              "China",
+              "India",
+              "Canada",
+              "UAE"
+            ]
+          },
+          {
+            "country": "Guinea",
+            "shareLabel": "25% share",
+            "destinations": [
+              "China",
+              "Russia",
+              "India",
+              "UAE"
+            ]
+          },
+          {
+            "country": "Brazil",
+            "shareLabel": "12% share",
+            "destinations": [
+              "Canada",
+              "Norway",
+              "China",
+              "USA"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Gold Bullion & Ore",
+        "value": "$420 Billion",
+        "volume": "4,800 Tons",
+        "transport": "Armored air freight express",
+        "brief": "Ultimate monetary reserve and jeweler safe haven. Refined heavily inside Swiss Swiss and UK gold vault networks.",
+        "exporters": [
+          {
+            "country": "Switzerland",
+            "shareLabel": "25% re-export",
+            "destinations": [
+              "USA",
+              "India",
+              "China",
+              "UK"
+            ]
+          },
+          {
+            "country": "Australia",
+            "shareLabel": "12% share",
+            "destinations": [
+              "China",
+              "Japan",
+              "Singapore",
+              "India"
+            ]
+          },
+          {
+            "country": "USA",
+            "shareLabel": "10% share",
+            "destinations": [
+              "Switzerland",
+              "India",
+              "UK",
+              "Japan"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Silver Ore & Metal",
+        "value": "$22 Billion",
+        "volume": "30,000 Tons",
+        "transport": "Armored sea/air logistics",
+        "brief": "Double-duty industrial and precious metal. Surge in demand for solar PV panels drives massive consumption.",
+        "exporters": [
+          {
+            "country": "Mexico",
+            "shareLabel": "23% share",
+            "destinations": [
+              "USA",
+              "India",
+              "Japan",
+              "China"
+            ]
+          },
+          {
+            "country": "Peru",
+            "shareLabel": "15% share",
+            "destinations": [
+              "USA",
+              "Switzerland",
+              "India",
+              "Germany"
+            ]
+          },
+          {
+            "country": "China",
+            "shareLabel": "13% share",
+            "destinations": [
+              "Japan",
+              "SouthKorea",
+              "India",
+              "Germany"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Nickel Ore & Matte",
+        "value": "$25 Billion",
+        "volume": "2.8 Million Tons",
+        "transport": "Bulk carriers / NPI slabs",
+        "brief": "Vital component for stainless steel and EV batteries. Mining concentration drives major geopolitical focus.",
+        "exporters": [
+          {
+            "country": "Indonesia",
+            "shareLabel": "48% share",
+            "destinations": [
+              "China",
+              "Japan",
+              "SouthKorea",
+              "Germany"
+            ]
+          },
+          {
+            "country": "Philippines",
+            "shareLabel": "9% share",
+            "destinations": [
+              "China",
+              "Japan",
+              "SouthKorea",
+              "USA"
+            ]
+          },
+          {
+            "country": "Russia",
+            "shareLabel": "9% share",
+            "destinations": [
+              "Netherlands",
+              "Finland",
+              "Japan",
+              "Germany"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Manganese Ore",
+        "value": "$8 Billion",
+        "volume": "60 Million Tons",
+        "transport": "Dry bulk carriers",
+        "brief": "Critical alloying metal in steelmaking and emerging battery cathode formats. Kalahari mines are crucial.",
+        "exporters": [
+          {
+            "country": "SouthAfrica",
+            "shareLabel": "34% share",
+            "destinations": [
+              "China",
+              "SouthKorea",
+              "Japan",
+              "India"
+            ]
+          },
+          {
+            "country": "Gabon",
+            "shareLabel": "19% share",
+            "destinations": [
+              "China",
+              "Norway",
+              "India",
+              "Japan"
+            ]
+          },
+          {
+            "country": "Australia",
+            "shareLabel": "15% share",
+            "destinations": [
+              "China",
+              "SouthKorea",
+              "Japan",
+              "India"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Lithium",
+        "value": "$28 Billion",
+        "volume": "900,000 Tons",
+        "transport": "Chemical tankers & dry bulk",
+        "brief": "EV battery cornerstone. Hard-rock spodumene from Australia and brine-salt extraction in South America's lithium triangle.",
+        "exporters": [
+          {
+            "country": "Australia",
+            "shareLabel": "47% share",
+            "destinations": [
+              "China",
+              "Japan",
+              "SouthKorea",
+              "USA"
+            ]
+          },
+          {
+            "country": "Chile",
+            "shareLabel": "30% share",
+            "destinations": [
+              "China",
+              "Japan",
+              "SouthKorea",
+              "USA"
+            ]
+          },
+          {
+            "country": "Argentina",
+            "shareLabel": "8% share",
+            "destinations": [
+              "Japan",
+              "China",
+              "USA",
+              "Germany"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cobalt",
+        "value": "$12 Billion",
+        "volume": "180,000 Tons",
+        "transport": "Secure container drums",
+        "brief": "Crucial battery chemistry additive. Supply paths are highly concentrated in central Africa, fueling processing hubs in China.",
+        "exporters": [
+          {
+            "country": "DRC",
+            "shareLabel": "70% share",
+            "destinations": [
+              "China",
+              "Japan",
+              "SouthKorea",
+              "Finland"
+            ]
+          },
+          {
+            "country": "Russia",
+            "shareLabel": "6% share",
+            "destinations": [
+              "Finland",
+              "Norway",
+              "Japan",
+              "Germany"
+            ]
+          },
+          {
+            "country": "Australia",
+            "shareLabel": "5% share",
+            "destinations": [
+              "China",
+              "SouthKorea",
+              "Japan",
+              "USA"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Rare Earth Elements",
+        "value": "$8 Billion",
+        "volume": "300,000 Tons",
+        "transport": "Classified containerized bulk",
+        "brief": "Seventeen elements vital for clean energy magnets, missile guidance, and high-frequency communication rigs.",
+        "exporters": [
+          {
+            "country": "China",
+            "shareLabel": "70% share",
+            "destinations": [
+              "Japan",
+              "USA",
+              "Germany",
+              "France"
+            ]
+          },
+          {
+            "country": "USA",
+            "shareLabel": "15% share",
+            "destinations": [
+              "Japan",
+              "Germany",
+              "France",
+              "SouthKorea"
+            ]
+          },
+          {
+            "country": "Myanmar",
+            "shareLabel": "9% share",
+            "destinations": [
+              "China",
+              "Japan",
+              "Germany",
+              "Singapore"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Graphite (Battery-grade)",
+        "value": "$6 Billion",
+        "volume": "1.5 Million Tons",
+        "transport": "Standard dry containers",
+        "brief": "The dominant battery anode material. Both natural and synthetic variants are heavily concentrated in East Asia.",
+        "exporters": [
+          {
+            "country": "China",
+            "shareLabel": "65% share",
+            "destinations": [
+              "Japan",
+              "USA",
+              "SouthKorea",
+              "Germany"
+            ]
+          },
+          {
+            "country": "Mozambique",
+            "shareLabel": "11% share",
+            "destinations": [
+              "China",
+              "Japan",
+              "SouthKorea",
+              "Germany"
+            ]
+          },
+          {
+            "country": "Tanzania",
+            "shareLabel": "8% share",
+            "destinations": [
+              "China",
+              "Japan",
+              "Germany",
+              "SouthKorea"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Platinum Group Metals (PGMs)",
+        "value": "$14 Billion",
+        "volume": "450 Tons",
+        "transport": "Valuable air cargo protocols",
+        "brief": "Platinum, palladium, and rhodium essential for vehicle catalytic converters, electronics, and hydrogen cells.",
+        "exporters": [
+          {
+            "country": "SouthAfrica",
+            "shareLabel": "72% share",
+            "destinations": [
+              "Germany",
+              "Japan",
+              "China",
+              "USA"
+            ]
+          },
+          {
+            "country": "Russia",
+            "shareLabel": "11% share",
+            "destinations": [
+              "Germany",
+              "Japan",
+              "China",
+              "Switzerland"
+            ]
+          },
+          {
+            "country": "Zimbabwe",
+            "shareLabel": "5% share",
+            "destinations": [
+              "Germany",
+              "Japan",
+              "China",
+              "USA"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "industrial",
+    "name": "Industrial",
+    "color": "#3b82f6",
+    "icon": "📦",
+    "items": [
+      {
+        "name": "Semiconductors (ICs & SoCs)",
+        "value": "$600 Billion",
+        "volume": "1.2 Trillion chips",
+        "transport": "Cleanroom air cargo",
+        "brief": "The computational core of modern life. High-precision cleanroom packaging flown globally on tight schedules.",
+        "exporters": [
+          {
+            "country": "Taiwan",
+            "shareLabel": "63% share",
+            "destinations": [
+              "China",
+              "USA",
+              "Germany",
+              "Japan"
+            ]
+          },
+          {
+            "country": "SouthKorea",
+            "shareLabel": "17% share",
+            "destinations": [
+              "China",
+              "USA",
+              "Germany",
+              "Japan"
+            ]
+          },
+          {
+            "country": "USA",
+            "shareLabel": "9% share",
+            "destinations": [
+              "Taiwan",
+              "Japan",
+              "Germany",
+              "China"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Crude & Specialty Steel",
+        "value": "$480 Billion",
+        "volume": "1.8 Billion Tons",
+        "transport": "RoRo + heavy parcel bulks",
+        "brief": "Heavy physical structural backbone. Shipped as heavy slabs, rebar structures, or structural beams.",
+        "exporters": [
+          {
+            "country": "China",
+            "shareLabel": "56% share",
+            "destinations": [
+              "SoutheastAsia",
+              "MiddleEast",
+              "Europe",
+              "India"
+            ]
+          },
+          {
+            "country": "Japan",
+            "shareLabel": "6% share",
+            "destinations": [
+              "China",
+              "SouthKorea",
+              "Thailand",
+              "USA"
+            ]
+          },
+          {
+            "country": "India",
+            "shareLabel": "5% share",
+            "destinations": [
+              "UAE",
+              "Italy",
+              "Belgium",
+              "USA"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Ethylene & Polymers (Plastics)",
+        "value": "$120 Billion",
+        "volume": "160 Million Tons",
+        "transport": "Containerized pellet bulk",
+        "brief": "Raw resin feedstock for general plastic manufacturing. High-volume container runs from chemical clusters.",
+        "exporters": [
+          {
+            "country": "USA",
+            "shareLabel": "22% share",
+            "destinations": [
+              "China",
+              "Europe",
+              "Brazil",
+              "India"
+            ]
+          },
+          {
+            "country": "SaudiArabia",
+            "shareLabel": "10% share",
+            "destinations": [
+              "India",
+              "China",
+              "Europe",
+              "SoutheastAsia"
+            ]
+          },
+          {
+            "country": "China",
+            "shareLabel": "9% share",
+            "destinations": [
+              "SoutheastAsia",
+              "India",
+              "Europe",
+              "Japan"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Natural Rubber",
+        "value": "$18 Billion",
+        "volume": "14 Million Tons",
+        "transport": "Standard container crates",
+        "brief": "Concentrated tropical crop feeding tire and isolator manufacturing centers in key industrial giants.",
+        "exporters": [
+          {
+            "country": "Thailand",
+            "shareLabel": "36% share",
+            "destinations": [
+              "China",
+              "USA",
+              "Japan",
+              "Germany"
+            ]
+          },
+          {
+            "country": "Indonesia",
+            "shareLabel": "27% share",
+            "destinations": [
+              "China",
+              "USA",
+              "Japan",
+              "Germany"
+            ]
+          },
+          {
+            "country": "Vietnam",
+            "shareLabel": "11% share",
+            "destinations": [
+              "China",
+              "USA",
+              "Japan",
+              "SouthKorea"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Chemical Fertilizers (NPK)",
+        "value": "$90 Billion",
+        "volume": "200 Million Tons",
+        "transport": "Dry bulk / specialized bags",
+        "brief": "Foundational chemical blends powering global crop yields. Vital for global agricultural stability.",
+        "exporters": [
+          {
+            "country": "China",
+            "shareLabel": "35% share",
+            "destinations": [
+              "India",
+              "Brazil",
+              "SoutheastAsia",
+              "Egypt"
+            ]
+          },
+          {
+            "country": "Russia",
+            "shareLabel": "13% share",
+            "destinations": [
+              "Brazil",
+              "India",
+              "Europe",
+              "China"
+            ]
+          },
+          {
+            "country": "Canada",
+            "shareLabel": "12% share",
+            "destinations": [
+              "USA",
+              "Brazil",
+              "China",
+              "India"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Portland Cement",
+        "value": "$15 Billion",
+        "volume": "400 Million Tons",
+        "transport": "Pneumatic cement vessels",
+        "brief": "Heavy, low-cost building block. Traded largely regional due to heavy weight and low commodity cost density.",
+        "exporters": [
+          {
+            "country": "Turkey",
+            "shareLabel": "22% share",
+            "destinations": [
+              "USA",
+              "UK",
+              "WestAfrica",
+              "MiddleEast"
+            ]
+          },
+          {
+            "country": "China",
+            "shareLabel": "15% share",
+            "destinations": [
+              "SoutheastAsia",
+              "Australia",
+              "WestAfrica",
+              "Russia"
+            ]
+          },
+          {
+            "country": "Japan",
+            "shareLabel": "7% share",
+            "destinations": [
+              "SouthKorea",
+              "SoutheastAsia",
+              "USA",
+              "Australia"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Automotive Parts & Sub-Assemblies",
+        "value": "$1.3 Trillion",
+        "volume": "Vast container counts",
+        "transport": "Container lines (JIT networks)",
+        "brief": "Precision components shipping continuously on tight just-in-time cycles to support regional assembly plants.",
+        "exporters": [
+          {
+            "country": "China",
+            "shareLabel": "23% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "Japan",
+              "Mexico"
+            ]
+          },
+          {
+            "country": "Germany",
+            "shareLabel": "16% share",
+            "destinations": [
+              "USA",
+              "UK",
+              "China",
+              "France"
+            ]
+          },
+          {
+            "country": "USA",
+            "shareLabel": "15% share",
+            "destinations": [
+              "Mexico",
+              "Canada",
+              "Germany",
+              "Japan"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Industrial Lumber & Timber",
+        "value": "$55 Billion",
+        "volume": "250 Million m³",
+        "transport": "Bulk carriers / flatbeds",
+        "brief": "Structural softwood blocks essential for real estate and framing in giant construction markets.",
+        "exporters": [
+          {
+            "country": "Canada",
+            "shareLabel": "23% share",
+            "destinations": [
+              "USA",
+              "China",
+              "Japan",
+              "UK"
+            ]
+          },
+          {
+            "country": "Russia",
+            "shareLabel": "14% share",
+            "destinations": [
+              "China",
+              "Egypt",
+              "Japan",
+              "SouthKorea"
+            ]
+          },
+          {
+            "country": "Sweden",
+            "shareLabel": "10% share",
+            "destinations": [
+              "UK",
+              "Germany",
+              "Norway",
+              "USA"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Pulp & Paper",
+        "value": "$140 Billion",
+        "volume": "410 Million Tons",
+        "transport": "Dry bulk & containers",
+        "brief": "Organic wood pulp feedstock destined for international packaging mills, bolstered by e-commerce shipping demand.",
+        "exporters": [
+          {
+            "country": "Canada",
+            "shareLabel": "21% share",
+            "destinations": [
+              "USA",
+              "China",
+              "Germany",
+              "Japan"
+            ]
+          },
+          {
+            "country": "Brazil",
+            "shareLabel": "13% share",
+            "destinations": [
+              "China",
+              "Europe",
+              "Japan",
+              "SouthKorea"
+            ]
+          },
+          {
+            "country": "USA",
+            "shareLabel": "12% share",
+            "destinations": [
+              "China",
+              "Germany",
+              "Japan",
+              "Mexico"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Sulfuric Acid & Base Chemicals",
+        "value": "$12 Billion",
+        "volume": "260 Million Tons",
+        "transport": "Chemical parcel carriers",
+        "brief": "Ubiquitous corrosive industrial chemical. Carried in acid-resistant tank fleets under strict safety rules.",
+        "exporters": [
+          {
+            "country": "China",
+            "shareLabel": "36% share",
+            "destinations": [
+              "Brazil",
+              "India",
+              "SoutheastAsia",
+              "SouthKorea"
+            ]
+          },
+          {
+            "country": "USA",
+            "shareLabel": "11% share",
+            "destinations": [
+              "Canada",
+              "Mexico",
+              "Brazil",
+              "Chile"
+            ]
+          },
+          {
+            "country": "Russia",
+            "shareLabel": "8% share",
+            "destinations": [
+              "Finland",
+              "China",
+              "India",
+              "Turkey"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Flat-rolled & Float Glass",
+        "value": "$24 Billion",
+        "volume": "95 Million Tons",
+        "transport": "Vertical containerized racks",
+        "brief": "Carefully shipped glass panels utilizing rigid A-frame shipping racks to absorb rail and sea vibrations.",
+        "exporters": [
+          {
+            "country": "China",
+            "shareLabel": "51% share",
+            "destinations": [
+              "USA",
+              "Vietnam",
+              "Europe",
+              "SoutheastAsia"
+            ]
+          },
+          {
+            "country": "Vietnam",
+            "shareLabel": "7% share",
+            "destinations": [
+              "USA",
+              "Japan",
+              "SouthKorea",
+              "Australia"
+            ]
+          },
+          {
+            "country": "Egypt",
+            "shareLabel": "5% share",
+            "destinations": [
+              "Europe",
+              "MiddleEast",
+              "NorthAfrica",
+              "Nigeria"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Titanium Alloys & Sponge",
+        "value": "$9 Billion",
+        "volume": "250,000 Tons",
+        "transport": "Secure air & sea logistics",
+        "brief": "Premium strength-to-weight structural titanium essential for high-stress aerospace engine fan blades.",
+        "exporters": [
+          {
+            "country": "Japan",
+            "shareLabel": "37% share",
+            "destinations": [
+              "Germany",
+              "USA",
+              "France",
+              "UK"
+            ]
+          },
+          {
+            "country": "USA",
+            "shareLabel": "19% share",
+            "destinations": [
+              "Germany",
+              "Japan",
+              "France",
+              "UK"
+            ]
+          },
+          {
+            "country": "Russia",
+            "shareLabel": "13% share",
+            "destinations": [
+              "China",
+              "India",
+              "Germany",
+              "Japan"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "consumer",
+    "name": "Consumer Goods",
+    "color": "#a855f7",
+    "icon": "📦",
+    "items": [
+      {
+        "name": "Smartphones & Tablets",
+        "value": "$420 Billion",
+        "volume": "1.4 Billion units",
+        "transport": "Secured air express cargo",
+        "brief": "High value density cargo. Ships largely via scheduled cargo aircraft fleets to meet immediate seasonal shelf dates.",
+        "exporters": [
+          {
+            "country": "China",
+            "shareLabel": "72% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "UK",
+              "Japan"
+            ]
+          },
+          {
+            "country": "India",
+            "shareLabel": "12% share",
+            "destinations": [
+              "USA",
+              "UK",
+              "Germany",
+              "France"
+            ]
+          },
+          {
+            "country": "Vietnam",
+            "shareLabel": "8% share",
+            "destinations": [
+              "USA",
+              "Europe",
+              "Japan",
+              "SouthKorea"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Automobiles (EVs & ICE)",
+        "value": "$850 Billion",
+        "volume": "75 Million units",
+        "transport": "Colossal RoRo car carriers",
+        "brief": "Completed motor vehicles shipped internationally on specialized multi-deck roll-on roll-off vessel fleets.",
+        "exporters": [
+          {
+            "country": "Germany",
+            "shareLabel": "22% share",
+            "destinations": [
+              "USA",
+              "UK",
+              "China",
+              "MiddleEast"
+            ]
+          },
+          {
+            "country": "Japan",
+            "shareLabel": "18% share",
+            "destinations": [
+              "USA",
+              "China",
+              "Australia",
+              "SouthKorea"
+            ]
+          },
+          {
+            "country": "China",
+            "shareLabel": "9% share",
+            "destinations": [
+              "Europe",
+              "SoutheastAsia",
+              "MiddleEast",
+              "Brazil"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Apparel & Fashion Textiles",
+        "value": "$550 Billion",
+        "volume": "120 Billion items",
+        "transport": "Garment-on-Hanger (GOH) sea runs",
+        "brief": "Seasonal retail lanes. Ships in specialized container rigs containing hanging rods to preserve garment shapes.",
+        "exporters": [
+          {
+            "country": "China",
+            "shareLabel": "35% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "Japan",
+              "UK"
+            ]
+          },
+          {
+            "country": "Bangladesh",
+            "shareLabel": "8% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "France",
+              "UK"
+            ]
+          },
+          {
+            "country": "Vietnam",
+            "shareLabel": "8% share",
+            "destinations": [
+              "USA",
+              "Japan",
+              "Germany",
+              "UK"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Pharmaceuticals & Biotech",
+        "value": "$620 Billion",
+        "volume": "8.5 Million Tons",
+        "transport": "Validated active cold chains",
+        "brief": "Highly valued biological and chemical payloads requiring temperature regulation and compliance.",
+        "exporters": [
+          {
+            "country": "Switzerland",
+            "shareLabel": "18% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "Japan",
+              "China"
+            ]
+          },
+          {
+            "country": "Germany",
+            "shareLabel": "11% share",
+            "destinations": [
+              "USA",
+              "UK",
+              "Japan",
+              "France"
+            ]
+          },
+          {
+            "country": "Ireland",
+            "shareLabel": "8% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "UK",
+              "Japan"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Toys & Video Games",
+        "value": "$85 Billion",
+        "volume": "3.5 Billion items",
+        "transport": "Standard containerized freight",
+        "brief": "Strongly seasonal consumer product logistics. Flows spike sharply in Q3 ahead of year-end global holiday runs.",
+        "exporters": [
+          {
+            "country": "China",
+            "shareLabel": "80% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "UK",
+              "France"
+            ]
+          },
+          {
+            "country": "Vietnam",
+            "shareLabel": "5% share",
+            "destinations": [
+              "USA",
+              "UK",
+              "Germany",
+              "Japan"
+            ]
+          },
+          {
+            "country": "Germany",
+            "shareLabel": "3% share",
+            "destinations": [
+              "USA",
+              "France",
+              "UK",
+              "Japan"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Skincare & Cosmetics",
+        "value": "$115 Billion",
+        "volume": "4.2 Million Tons",
+        "transport": "Insulated container suites",
+        "brief": "Packaged retail personal care liquids. Shipped inside thermal container covers to protect sensitive ingredients.",
+        "exporters": [
+          {
+            "country": "France",
+            "shareLabel": "22% share",
+            "destinations": [
+              "USA",
+              "China",
+              "Japan",
+              "Germany"
+            ]
+          },
+          {
+            "country": "USA",
+            "shareLabel": "15% share",
+            "destinations": [
+              "Canada",
+              "UK",
+              "Japan",
+              "China"
+            ]
+          },
+          {
+            "country": "SouthKorea",
+            "shareLabel": "9% share",
+            "destinations": [
+              "China",
+              "USA",
+              "Japan",
+              "SoutheastAsia"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Flat-packed Furniture",
+        "value": "$180 Billion",
+        "volume": "550 Million units",
+        "transport": "High-cube dry containers",
+        "brief": "Pioneered to maximize cargo density. Flat panels stacked with minimal dead spaces to compress sea shipping bills.",
+        "exporters": [
+          {
+            "country": "China",
+            "shareLabel": "37% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "Japan",
+              "UK"
+            ]
+          },
+          {
+            "country": "Germany",
+            "shareLabel": "8% share",
+            "destinations": [
+              "USA",
+              "France",
+              "UK",
+              "China"
+            ]
+          },
+          {
+            "country": "Poland",
+            "shareLabel": "6% share",
+            "destinations": [
+              "Germany",
+              "UK",
+              "France",
+              "Sweden"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Athletic Shoes & Footwear",
+        "value": "$140 Billion",
+        "volume": "24 Billion pairs",
+        "transport": "High-cube container lines",
+        "brief": "High-volume retail lanes. Packed in individual branded shoeboxes loaded inside high-capacity container boxes.",
+        "exporters": [
+          {
+            "country": "China",
+            "shareLabel": "35% share",
+            "destinations": [
+              "USA",
+              "Japan",
+              "UK",
+              "Germany"
+            ]
+          },
+          {
+            "country": "Vietnam",
+            "shareLabel": "26% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "France",
+              "UK"
+            ]
+          },
+          {
+            "country": "Indonesia",
+            "shareLabel": "9% share",
+            "destinations": [
+              "USA",
+              "Japan",
+              "Germany",
+              "Netherlands"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Consumer Electronics (Laptops & PCs)",
+        "value": "$210 Billion",
+        "volume": "260 Million units",
+        "transport": "Dry cargo standard shipping",
+        "brief": "Assembled electronics utilizing specialized safe container cells to carry built-in lithium cell packs.",
+        "exporters": [
+          {
+            "country": "China",
+            "shareLabel": "56% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "France",
+              "UK"
+            ]
+          },
+          {
+            "country": "Taiwan",
+            "shareLabel": "17% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "Japan",
+              "China"
+            ]
+          },
+          {
+            "country": "Vietnam",
+            "shareLabel": "8% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "Japan",
+              "France"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Premium Beverages & Beer",
+        "value": "$110 Billion",
+        "volume": "920 Million hl",
+        "transport": "Heavyweight dry containers",
+        "brief": "Dense, heavy liquid cargo representing substantial ocean container shipping volumes globally.",
+        "exporters": [
+          {
+            "country": "Mexico",
+            "shareLabel": "8% share",
+            "destinations": [
+              "USA",
+              "Australia",
+              "Japan",
+              "UK"
+            ]
+          },
+          {
+            "country": "Germany",
+            "shareLabel": "7% share",
+            "destinations": [
+              "USA",
+              "UK",
+              "France",
+              "China"
+            ]
+          },
+          {
+            "country": "Netherlands",
+            "shareLabel": "7% share",
+            "destinations": [
+              "USA",
+              "France",
+              "Germany",
+              "UK"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Luxury Goods (Watches, Bags, Jewellery)",
+        "value": "$380 Billion",
+        "volume": "650 Million items",
+        "transport": "Secured air express hubs",
+        "brief": "Extremely high value density. Shipped inside armored air logistics vaults and secured regional hubs.",
+        "exporters": [
+          {
+            "country": "France",
+            "shareLabel": "38% share",
+            "destinations": [
+              "USA",
+              "China",
+              "Japan",
+              "SouthKorea"
+            ]
+          },
+          {
+            "country": "Switzerland",
+            "shareLabel": "22% share",
+            "destinations": [
+              "USA",
+              "China",
+              "Japan",
+              "UAE"
+            ]
+          },
+          {
+            "country": "Italy",
+            "shareLabel": "15% share",
+            "destinations": [
+              "USA",
+              "China",
+              "Germany",
+              "Japan"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Major Home Appliances",
+        "value": "$230 Billion",
+        "volume": "450 Million units",
+        "transport": "Heavy dry container fleets",
+        "brief": "White goods representing significant cubic displacement. Mass manufacturing centers feed coastal trade hubs.",
+        "exporters": [
+          {
+            "country": "China",
+            "shareLabel": "47% share",
+            "destinations": [
+              "USA",
+              "Germany",
+              "UK",
+              "France"
+            ]
+          },
+          {
+            "country": "SouthKorea",
+            "shareLabel": "13% share",
+            "destinations": [
+              "USA",
+              "Europe",
+              "MiddleEast",
+              "Australia"
+            ]
+          },
+          {
+            "country": "Germany",
+            "shareLabel": "11% share",
+            "destinations": [
+              "UK",
+              "France",
+              "Italy",
+              "USA"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "defense",
+    "name": "Defense",
+    "color": "#ef4444",
+    "icon": "📦",
+    "items": [
+      {
+        "name": "Fighter Aircraft & Combat Jets",
+        "value": "$25 Billion/yr",
+        "volume": "300 units/yr",
+        "transport": "Secured disassembled cargo",
+        "brief": "Advanced frames like the F-35, Rafale, or Su-35. Moving to close military allies under strict government permits. SIPRI data.",
+        "exporters": [
+          {
+            "country": "USA",
+            "shareLabel": "55% share (SIPRI)",
+            "destinations": [
+              "Israel",
+              "UK",
+              "Australia",
+              "Japan",
+              "Poland"
+            ]
+          },
+          {
+            "country": "France",
+            "shareLabel": "11% share",
+            "destinations": [
+              "Egypt",
+              "Qatar",
+              "India",
+              "Greece"
+            ]
+          },
+          {
+            "country": "Russia",
+            "shareLabel": "12% share",
+            "destinations": [
+              "China",
+              "India",
+              "Algeria",
+              "Egypt"
+            ]
+          },
+          {
+            "country": "Sweden",
+            "shareLabel": "4% share",
+            "destinations": [
+              "Brazil",
+              "SouthAfrica",
+              "Poland",
+              "Hungary"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Main Battle Tanks & AFVs",
+        "value": "$12 Billion/yr",
+        "volume": "2,000 units/yr",
+        "transport": "Heavy ocean heavy-lift runs",
+        "brief": "Abrams, Leopard, and K2 armored columns. Strategic land-power exports experiencing intense order waves in Europe.",
+        "exporters": [
+          {
+            "country": "USA",
+            "shareLabel": "28% share",
+            "destinations": [
+              "Poland",
+              "SaudiArabia",
+              "Australia",
+              "Iraq"
+            ]
+          },
+          {
+            "country": "Russia",
+            "shareLabel": "14% share",
+            "destinations": [
+              "India",
+              "Algeria",
+              "Egypt"
+            ]
+          },
+          {
+            "country": "Germany",
+            "shareLabel": "12% share",
+            "destinations": [
+              "Norway",
+              "Canada",
+              "Chile",
+              "Singapore"
+            ]
+          },
+          {
+            "country": "SouthKorea",
+            "shareLabel": "8% share",
+            "destinations": [
+              "Poland",
+              "Norway",
+              "Australia",
+              "UAE"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Naval Frigates & Destroyers",
+        "value": "$18 Billion/yr",
+        "volume": "30 vessels/yr",
+        "transport": "Self-propelled delivery",
+        "brief": "Multi-billion combat ship contracts. Delivered directly under their own power to the purchasing navy.",
+        "exporters": [
+          {
+            "country": "USA",
+            "shareLabel": "24% share",
+            "destinations": [
+              "SaudiArabia",
+              "Australia",
+              "Japan",
+              "SouthKorea"
+            ]
+          },
+          {
+            "country": "France",
+            "shareLabel": "18% share",
+            "destinations": [
+              "Egypt",
+              "Australia",
+              "Morocco",
+              "Greece"
+            ]
+          },
+          {
+            "country": "Germany",
+            "shareLabel": "12% share",
+            "destinations": [
+              "Israel",
+              "SouthKorea",
+              "Algeria",
+              "Morocco"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Missile & Air Defense Systems",
+        "value": "$22 Billion/yr",
+        "volume": "1,500 systems/yr",
+        "transport": "Heavy secure road convoy",
+        "brief": "Patriot, S-400, and combat-proven Iron Dome batteries. Extremely sensitive geostrategic shield alignments.",
+        "exporters": [
+          {
+            "country": "USA",
+            "shareLabel": "52% share",
+            "destinations": [
+              "SaudiArabia",
+              "SouthKorea",
+              "Japan",
+              "Israel"
+            ]
+          },
+          {
+            "country": "Russia",
+            "shareLabel": "12% share",
+            "destinations": [
+              "India",
+              "Turkey",
+              "China"
+            ]
+          },
+          {
+            "country": "Israel",
+            "shareLabel": "9% share",
+            "destinations": [
+              "India",
+              "Singapore",
+              "SouthKorea",
+              "USA"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Military Drones & Loitering Munitions",
+        "value": "$14 Billion/yr",
+        "volume": "5,000+ units/yr",
+        "transport": "Packaged dry cargo containers",
+        "brief": "Tactical air systems like Reaper, Harop, or Bayraktar TB2. Redefining modern surveillance and strike vectors.",
+        "exporters": [
+          {
+            "country": "USA",
+            "shareLabel": "38% share",
+            "destinations": [
+              "UK",
+              "France",
+              "Italy",
+              "Japan"
+            ]
+          },
+          {
+            "country": "Israel",
+            "shareLabel": "29% share",
+            "destinations": [
+              "India",
+              "Morocco",
+              "SouthKorea",
+              "USA"
+            ]
+          },
+          {
+            "country": "Turkey",
+            "shareLabel": "12% share",
+            "destinations": [
+              "Ukraine",
+              "Poland",
+              "Qatar",
+              "Ethiopia"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Attack & Transport Helicopters",
+        "value": "$10 Billion/yr",
+        "volume": "400 units/yr",
+        "transport": "Disassembled air logistics",
+        "brief": "Heavy transport frames like Chinook or Apache combat support crafts shipped disassembled in heavy aircraft hulls.",
+        "exporters": [
+          {
+            "country": "USA",
+            "shareLabel": "40% share",
+            "destinations": [
+              "SaudiArabia",
+              "Australia",
+              "SouthKorea",
+              "Japan"
+            ]
+          },
+          {
+            "country": "Russia",
+            "shareLabel": "20% share",
+            "destinations": [
+              "India",
+              "Algeria",
+              "China",
+              "Egypt"
+            ]
+          },
+          {
+            "country": "France",
+            "shareLabel": "13% share",
+            "destinations": [
+              "UAE",
+              "India",
+              "Poland",
+              "Australia"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Conventional Submarines",
+        "value": "$9 Billion/yr",
+        "volume": "8 hulls/yr",
+        "transport": "Self-propelled sea run",
+        "brief": "Multi-billion AIP submarines. Secretive defense transactions representing long industrial design agreements.",
+        "exporters": [
+          {
+            "country": "Germany",
+            "shareLabel": "26% share",
+            "destinations": [
+              "Israel",
+              "SouthKorea",
+              "Singapore",
+              "Greece"
+            ]
+          },
+          {
+            "country": "France",
+            "shareLabel": "21% share",
+            "destinations": [
+              "India",
+              "Chile",
+              "Morocco",
+              "Australia"
+            ]
+          },
+          {
+            "country": "Russia",
+            "shareLabel": "16% share",
+            "destinations": [
+              "India",
+              "Algeria",
+              "Vietnam",
+              "China"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Small Arms & Ammunition",
+        "value": "$12 Billion/yr",
+        "volume": "1 Billion rounds/yr",
+        "transport": "Strictly bonded secure boxes",
+        "brief": "Military rifles, carbines, and logistics rounds shipped inside heavily reinforced and sealed cargo batches.",
+        "exporters": [
+          {
+            "country": "USA",
+            "shareLabel": "32% share",
+            "destinations": [
+              "SaudiArabia",
+              "Israel",
+              "Australia",
+              "UK"
+            ]
+          },
+          {
+            "country": "Russia",
+            "shareLabel": "14% share",
+            "destinations": [
+              "India",
+              "Algeria",
+              "Egypt",
+              "Vietnam"
+            ]
+          },
+          {
+            "country": "Germany",
+            "shareLabel": "12% share",
+            "destinations": [
+              "Poland",
+              "SaudiArabia",
+              "UAE",
+              "India"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Artillery, Rockets & HIMARS",
+        "value": "$15 Billion/yr",
+        "volume": "2,500 barrels/yr",
+        "transport": "Flatbed rail + heavy RoRo",
+        "brief": "Precision MLRS rocket arrays and heavy towed howitzers forming crucial fire-support elements.",
+        "exporters": [
+          {
+            "country": "SouthKorea",
+            "shareLabel": "22% share",
+            "destinations": [
+              "Poland",
+              "Finland",
+              "Norway",
+              "Australia"
+            ]
+          },
+          {
+            "country": "USA",
+            "shareLabel": "18% share",
+            "destinations": [
+              "Poland",
+              "Egypt",
+              "Romania",
+              "Ukraine"
+            ]
+          },
+          {
+            "country": "Germany",
+            "shareLabel": "15% share",
+            "destinations": [
+              "Greece",
+              "Italy",
+              "Lithuania",
+              "UK"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Radar & Electronic Warfare Systems",
+        "value": "$28 Billion/yr",
+        "volume": "800 units/yr",
+        "transport": "Secured air freight lanes",
+        "brief": "High-spec signal detection, array radars, and electronic spectrum jamming suites.",
+        "exporters": [
+          {
+            "country": "USA",
+            "shareLabel": "42% share",
+            "destinations": [
+              "Japan",
+              "SouthKorea",
+              "Australia",
+              "Israel"
+            ]
+          },
+          {
+            "country": "Israel",
+            "shareLabel": "18% share",
+            "destinations": [
+              "India",
+              "Singapore",
+              "SouthKorea",
+              "Morocco"
+            ]
+          },
+          {
+            "country": "France",
+            "shareLabel": "11% share",
+            "destinations": [
+              "India",
+              "Egypt",
+              "Australia",
+              "Greece"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Military Satellites & ISR Systems",
+        "value": "$35 Billion/yr",
+        "volume": "80 units/yr",
+        "transport": "Direct orbital rockets",
+        "brief": "Spy satellites, secure optical links, and synthetic aperture radar feeds put in low orbits.",
+        "exporters": [
+          {
+            "country": "USA",
+            "shareLabel": "65% share",
+            "destinations": [
+              "UK",
+              "Japan",
+              "SouthKorea",
+              "Australia"
+            ]
+          },
+          {
+            "country": "France",
+            "shareLabel": "15% share",
+            "destinations": [
+              "Germany",
+              "UAE",
+              "Morocco",
+              "Singapore"
+            ]
+          },
+          {
+            "country": "Israel",
+            "shareLabel": "12% share",
+            "destinations": [
+              "India",
+              "Singapore",
+              "SouthKorea",
+              "UAE"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Autonomous & AI Weapon Systems",
+        "value": "$8 Billion/yr (est)",
+        "volume": "Classified capacity",
+        "transport": "Classified logistics channels",
+        "brief": "Loitering tactical munitions, remote sea drones, and target-assigning neural suites.",
+        "exporters": [
+          {
+            "country": "USA",
+            "shareLabel": "45% share",
+            "destinations": [
+              "UK",
+              "Australia",
+              "Japan",
+              "Ukraine"
+            ]
+          },
+          {
+            "country": "Israel",
+            "shareLabel": "30% share",
+            "destinations": [
+              "India",
+              "SouthKorea",
+              "Singapore",
+              "Germany"
+            ]
+          },
+          {
+            "country": "UK",
+            "shareLabel": "12% share",
+            "destinations": [
+              "Poland",
+              "SaudiArabia",
+              "UAE",
+              "Australia"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

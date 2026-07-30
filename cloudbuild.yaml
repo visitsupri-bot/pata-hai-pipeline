@@ -1,0 +1,32 @@
+# cloudbuild.yaml — Cloud Build config for pata-hai-pipeline
+# Used by: gcloud builds submit --tag IMAGE
+# Runs automatically when deploy.sh calls gcloud builds submit
+
+steps:
+  # Step 1: Build the Docker image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - '$_IMAGE_TAG'
+      - '--cache-from'
+      - '$_IMAGE_TAG'
+      - '.'
+
+  # Step 2: Push to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - '$_IMAGE_TAG'
+
+substitutions:
+  _IMAGE_TAG: 'asia-south1-docker.pkg.dev/${PROJECT_ID}/pata-hai/pipeline:latest'
+
+images:
+  - '$_IMAGE_TAG'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: 'E2_MEDIUM'
+
+timeout: '600s'

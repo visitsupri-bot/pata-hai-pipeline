@@ -1,0 +1,102 @@
+[
+  {
+    "id": "kiran_bedi",
+    "tag": "🏅 Person of the Day",
+    "headline": "Kiran Bedi: The Woman Who Dared the IPS",
+    "lede": "In 1972, she walked into a system that had never seen a woman in uniform — and changed it forever.",
+    "body": "Kiran Bedi became India's first female IPS officer in 1972. She is known for reforming Tihar Jail, reducing violence and introducing educational programmes for prisoners. She won the Ramon Magsaysay Award in 1994 for her innovative approach to public service.",
+    "upsc_angle": "GS-II Governance & GS-IV Ethics: Kiran Bedi exemplifies ethical leadership and police reform. The Ramon Magsaysay Award is often called the 'Asian Nobel Prize'.",
+    "chips": ["🥇 First woman IPS", "🏛️ Tihar reform", "🏅 Ramon Magsaysay 1994", "📍 India"],
+    "wiki_url": "https://en.wikipedia.org/wiki/Kiran_Bedi"
+  },
+  {
+    "id": "malala_yousafzai",
+    "tag": "🏅 Person of the Day",
+    "headline": "Malala Yousafzai: A Bullet Did Not Stop a Book",
+    "lede": "At 15, she was shot in the head for going to school. At 17, she became the youngest Nobel Prize winner in history.",
+    "body": "Malala Yousafzai is a Pakistani activist for female education and the youngest Nobel Peace Prize laureate (2014). She survived a Taliban assassination attempt in 2012 and went on to found the Malala Fund, championing 12 years of quality education for every girl globally.",
+    "upsc_angle": "GS-II International Relations & GS-IV Ethics: Malala represents the global fight for girls' education — relevant to India's own Beti Bachao Beti Padhao scheme and SDG Goal 4 (Quality Education).",
+    "chips": ["🏅 Nobel Peace 2014", "📚 Girls' education", "🌍 Pakistan", "🏛️ Malala Fund"],
+    "wiki_url": "https://en.wikipedia.org/wiki/Malala_Yousafzai"
+  },
+  {
+    "id": "martin_luther_king",
+    "tag": "🏅 Person of the Day",
+    "headline": "Martin Luther King Jr.: A Dream That Changed a Nation",
+    "lede": "'I have a dream' — four words that redefined what justice means for an entire country.",
+    "body": "Dr. Martin Luther King Jr. led the American Civil Rights Movement using non-violent resistance inspired by Mahatma Gandhi. His 1963 'I Have a Dream' speech is one of history's greatest orations. He was awarded the Nobel Peace Prize in 1964 and assassinated in 1968.",
+    "upsc_angle": "GS-I Modern History & GS-IV Ethics: MLK's non-violent methods mirror Gandhi's Satyagraha — a common UPSC linkage. Also relevant to GS-II when discussing civil rights and democratic values.",
+    "chips": ["🕊️ Non-violence", "🏅 Nobel Peace 1964", "🇺🇸 Civil Rights", "🤝 Inspired by Gandhi"],
+    "wiki_url": "https://en.wikipedia.org/wiki/Martin_Luther_King_Jr."
+  },
+  {
+    "id": "tu_youyou",
+    "tag": "🏅 Person of the Day",
+    "headline": "Tu Youyou: The Ancient Herb That Saved Millions",
+    "lede": "She found the cure for malaria in a 1,600-year-old Chinese herbal manuscript — and the world barely knew her name until she won the Nobel.",
+    "body": "Tu Youyou discovered artemisinin, extracted from sweet wormwood (Artemisia annua), as a breakthrough anti-malarial drug. She worked during China's Cultural Revolution, often in secret. Her discovery has saved millions of lives in developing nations. She received the Nobel Prize in Physiology or Medicine in 2015.",
+    "upsc_angle": "GS-III Science & Technology: Artemisinin is central to WHO's malaria treatment protocols. India is one of the largest malaria-endemic countries — this is directly GS-III relevant.",
+    "chips": ["🏅 Nobel Medicine 2015", "💊 Artemisinin", "🌿 Traditional medicine", "🌍 Malaria cure"],
+    "wiki_url": "https://en.wikipedia.org/wiki/Tu_Youyou"
+  },
+  {
+    "id": "lee_kuan_yew",
+    "tag": "🏅 Person of the Day",
+    "headline": "Lee Kuan Yew: How One Man Built a Nation from Scratch",
+    "lede": "In 1965, Singapore was expelled from Malaysia — a tiny island with no resources and no future. 30 years later, it was one of the richest countries on earth.",
+    "body": "Lee Kuan Yew served as Singapore's first Prime Minister from 1959 to 1990, transforming a resource-poor island into a global financial hub. His model combined authoritarian governance with economic liberalism, and is often studied in the context of Asian developmental states.",
+    "upsc_angle": "GS-II International Relations: Singapore's development model is frequently cited in UPSC essays. Concepts of 'developmental state', 'meritocracy', and 'Asian values' trace back to LKY's governance philosophy.",
+    "chips": ["🏙️ Singapore PM 1959–1990", "📈 Asian Tiger", "🌏 Developmental state", "🏛️ Meritocracy"],
+    "wiki_url": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew"
+  },
+  {
+    "id": "apj_abdul_kalam",
+    "tag": "🏅 Person of the Day",
+    "headline": "APJ Abdul Kalam: The Rocket Man Who Dreamed of a Billion Students",
+    "lede": "He launched India's first satellite, became President — and spent his last breath giving a lecture to students.",
+    "body": "Dr. A.P.J. Abdul Kalam was India's 11th President (2002–2007) and the chief architect of India's missile development programme (AGNI, PRITHVI). He led ISRO's SLV-3 mission, which placed India's first satellite Rohini into orbit in 1980. Known as the 'Missile Man of India', he is equally revered for inspiring millions of young Indians through books like Wings of Fire.",
+    "upsc_angle": "GS-III Science & Technology: Kalam's role in IGMDP (Integrated Guided Missile Development Programme) is standard UPSC material. His Presidency also illustrates India's civilian control over the military.",
+    "chips": ["🚀 Missile Man of India", "🏛️ 11th President", "🛰️ SLV-3 / Rohini", "📚 Wings of Fire"],
+    "wiki_url": "https://en.wikipedia.org/wiki/A._P._J._Abdul_Kalam"
+  },
+  {
+    "id": "ela_bhatt",
+    "tag": "🏅 Person of the Day",
+    "headline": "Ela Bhatt: The Quiet Revolutionary Who Organised 2 Million Women",
+    "lede": "She didn't march on parliament. She organised ragpickers, street vendors, and home-based workers — and gave them a bank.",
+    "body": "Ela Bhatt founded SEWA (Self Employed Women's Association) in 1972 in Ahmedabad, organising women in the informal economy — head-loaders, bidi rollers, and vegetable vendors. SEWA became India's largest trade union for women workers and established its own cooperative bank. Bhatt received the Ramon Magsaysay Award and the Padma Bhushan for her work.",
+    "upsc_angle": "GS-II Social Justice & GS-IV Ethics: SEWA is a key case study in women's empowerment, informal sector labour rights, and cooperative banking. Frequently cited in UPSC Mains answers on labour reforms.",
+    "chips": ["🏛️ SEWA founder 1972", "🏦 SEWA Bank", "🏅 Ramon Magsaysay", "👩 Informal economy"],
+    "wiki_url": "https://en.wikipedia.org/wiki/Ela_Bhatt"
+  },
+  {
+    "id": "wangari_maathai",
+    "tag": "🏅 Person of the Day",
+    "headline": "Wangari Maathai: She Planted 47 Million Trees and Won the Nobel",
+    "lede": "In Kenya, when the forests disappeared, one woman told villagers: pick up a seed, plant a tree — and take back your land.",
+    "body": "Wangari Maathai founded Kenya's Green Belt Movement in 1977, mobilising rural women to plant trees to combat deforestation, restore watersheds, and generate income. The movement planted over 47 million trees across Africa. In 2004, she became the first African woman to win the Nobel Peace Prize, with the committee explicitly linking environmental conservation to peace.",
+    "upsc_angle": "GS-III Environment & GS-II International Relations: Maathai's work links environmental degradation with conflict and poverty — a framework relevant to India's own Chipko Movement and Van Mahotsav. Nobel Peace Prize for environmental work is itself exam-notable.",
+    "chips": ["🌳 47 million trees", "🏅 Nobel Peace 2004", "🌍 Kenya / Africa", "♀️ First African woman Nobel"],
+    "wiki_url": "https://en.wikipedia.org/wiki/Wangari_Maathai"
+  },
+  {
+    "id": "nelson_mandela",
+    "tag": "🏅 Person of the Day",
+    "headline": "Nelson Mandela: 27 Years in Prison, Then He Forgave Them All",
+    "lede": "He walked out of prison after 27 years — not with rage, but with a blueprint for a new nation.",
+    "body": "Nelson Mandela led the anti-apartheid struggle in South Africa, spending 27 years imprisoned on Robben Island (1964–1990). After his release, he negotiated a peaceful transition to democracy and became South Africa's first Black President (1994–1999). His philosophy of reconciliation rather than retribution became a global model for post-conflict nation-building.",
+    "upsc_angle": "GS-II International Relations & GS-IV Ethics: Mandela's concept of Ubuntu ('I am because we are') is cited in UPSC Ethics papers. Apartheid's end also connects to India's historical solidarity with anti-colonial movements at the UN.",
+    "chips": ["🔒 27 years Robben Island", "🏛️ South Africa President 1994", "🏅 Nobel Peace 1993", "🕊️ Reconciliation model"],
+    "wiki_url": "https://en.wikipedia.org/wiki/Nelson_Mandela"
+  },
+  {
+    "id": "ratan_tata",
+    "tag": "🏅 Person of the Day",
+    "headline": "Ratan Tata: The Billionaire Who Said Sorry to Every Worker He Let Go",
+    "lede": "When he had to shut a factory, he didn't just write a cheque — he personally visited every single worker.",
+    "body": "Ratan Tata led the Tata Group from 1991 to 2012, transforming it from a primarily Indian conglomerate into a global enterprise through acquisitions like Jaguar Land Rover (2008) and Tetley Tea. He is known for ethical business practices, including returning the Taj Hotel site to Mumbai after the 26/11 attacks within 21 days. Tata Trusts own ~66% of Tata Sons, channelling profits to philanthropy.",
+    "upsc_angle": "GS-III Indian Economy & GS-IV Ethics: Ratan Tata exemplifies corporate governance and CSR. The Tata model of philanthropic trust ownership is frequently cited in UPSC Ethics case studies on balancing profit with social responsibility.",
+    "chips": ["🚗 Jaguar Land Rover 2008", "🏦 Tata Trusts 66%", "🏨 Taj Hotel 26/11", "🤝 Ethical business icon"],
+    "wiki_url": "https://en.wikipedia.org/wiki/Ratan_Tata"
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "bharatnatyam",
+    "tag": "🎭 Culture & Arts",
+    "headline": "Bharatnatyam: Where Temples Became Stages",
+    "lede": "Imagine a dance so ancient it was performed for gods before it was performed for audiences.",
+    "body": "Bharatnatyam is India's oldest classical dance form, originating in Tamil Nadu's Devadasi tradition. It combines Nritta (pure dance), Nritya (expressive dance), and Natya (drama). It was revived and codified in the 20th century by Rukmini Devi Arundale, who presented it on proscenium stages for the first time.",
+    "upsc_angle": "GS-I Indian Culture: Bharatnatyam is one of 8 classical dance forms recognised by the Sangeet Natak Akademi. Rukmini Devi is also notable as the first woman nominated to the Rajya Sabha.",
+    "chips": ["📍 Tamil Nadu", "🎵 Carnatic music", "💃 8 classical dances", "🏛️ Sangeet Natak Akademi"],
+    "related_dance": { "name": "Bharatnatyam", "desc": "Oldest classical dance — Tamil Nadu", "emoji": "💃" }
+  },
+  {
+    "id": "carnatic_music",
+    "tag": "🎭 Culture & Arts",
+    "headline": "Carnatic Music: The Soul of South India",
+    "lede": "While Bollywood fills our ears today, a 2,000-year-old tradition still thrives in temples and concert halls across South India.",
+    "body": "Carnatic music is one of India's two classical music traditions (the other being Hindustani). It is primarily vocal, with veena, mridangam, and violin as key instruments. The Trinity — Tyagaraja, Muthuswami Dikshitar, and Syama Sastri — composed in Telugu and Sanskrit in the 18th–19th centuries.",
+    "upsc_angle": "GS-I Indian Culture: Know the distinction between Carnatic (South India) and Hindustani (North India) traditions, their key composers, and associated instruments.",
+    "chips": ["🎵 72 Melakarta ragas", "🥁 Mridangam", "📍 Tamil Nadu", "🎤 Trinity composers"],
+    "related_dance": { "name": "Bharatnatyam", "desc": "Performed to Carnatic music", "emoji": "💃" }
+  },
+  {
+    "id": "kathakali",
+    "tag": "🎭 Culture & Arts",
+    "headline": "Kathakali: The Most Dramatic Face in Indian Dance",
+    "lede": "A single raised eyebrow. A curled lip. A sideways glance — and the audience knows exactly who the villain is.",
+    "body": "Kathakali is a classical dance-drama from Kerala, known for its elaborate costumes, face paint (called chutti), and expressive facial gestures (navarasas). Performers train for years to perfect nine facial expressions. Stories are drawn from the Ramayana, Mahabharata, and Puranas.",
+    "upsc_angle": "GS-I Indian Culture: Kathakali is one of the 8 classical dance forms. The navarasas (nine emotions) are also referenced in Bharata Muni's Natyashastra — the foundational text of Indian performing arts.",
+    "chips": ["📍 Kerala", "😮 Nine rasas", "🎭 Dance-drama", "📖 Natyashastra"],
+    "related_dance": { "name": "Kathakali", "desc": "Classical dance-drama of Kerala", "emoji": "🎭" }
+  },
+  {
+    "id": "hindustani_music",
+    "tag": "🎭 Culture & Arts",
+    "headline": "Hindustani Music: When Persian Melodies Met Indian Ragas",
+    "lede": "When Mughal emperors listened to music at court, they were hearing something entirely new — Indian ragas fused with Persian and Central Asian influences.",
+    "body": "Hindustani classical music developed in North India, influenced by Persian and Islamic musical traditions during the Mughal era. Key forms include Dhrupad (the oldest), Khayal (most popular today), and Thumri. Tansen, one of the Navaratnas of Akbar's court, is legendary for his mastery of this tradition.",
+    "upsc_angle": "GS-I Indian Culture: Tansen ≠ Carnatic Trinity. Hindustani = North India, Persian influence. Dhrupad is the oldest form. Common MCQ trap.",
+    "chips": ["🎤 Dhrupad oldest", "🎵 Khayal popular", "🏰 Mughal influence", "🌟 Tansen"],
+    "related_dance": { "name": "Kathak", "desc": "North Indian classical dance — Mughal era storytelling", "emoji": "💫" }
+  },
+  {
+    "id": "warli_art",
+    "tag": "🎭 Culture & Arts",
+    "headline": "Warli Art: The Tribal Story Told in Circles and Lines",
+    "lede": "Long before anyone called it 'art', the Warli tribe of Maharashtra were painting their entire cosmology on mud walls.",
+    "body": "Warli folk art originates from the Warli tribal community of Maharashtra and Gujarat. It uses a monochromatic palette (white on red/brown), depicting everyday life, harvest festivals, and the Tarpa dance. Geometric shapes — circles, triangles, and squares — represent the sun, moon, and earth respectively.",
+    "upsc_angle": "GS-I Indian Culture: Warli art is a UNESCO-recognised intangible cultural heritage. Know it alongside Madhubani (Bihar), Pattachitra (Odisha), and Gond art (MP) — all frequently tested.",
+    "chips": ["📍 Maharashtra", "⬜ White on mud", "🔵 Geometric shapes", "🎨 Tribal folk art"],
+    "related_dance": { "name": "Tarpa Dance", "desc": "Warli tribal dance performed at harvest festivals", "emoji": "🥁" }
+  },
+  {
+    "id": "odissi",
+    "tag": "🎭 Culture & Arts",
+    "headline": "Odissi: The Dance That Flows Like a River",
+    "lede": "In the temples of Odisha, carved stone figures have been frozen mid-dance for over 2,000 years — Odissi was born trying to match their grace.",
+    "body": "Odissi is one of India's oldest surviving classical dance forms, traced to the Devadasi tradition of Odisha's Jagannath Temple. Its signature posture is the tribhangi — a three-body-bend that creates an S-curve. The Natyashastra describes movements that directly match Odissi's core vocabulary.",
+    "upsc_angle": "GS-I Indian Culture: Odissi is one of the 8 classical dance forms and draws from the Jayadeva's Gita Govinda — a 12th-century Sanskrit poem. Commonly tested alongside Bharatnatyam in MCQs.",
+    "chips": ["📍 Odisha", "🛕 Jagannath Temple", "〰️ Tribhangi posture", "📖 Gita Govinda"],
+    "related_dance": { "name": "Odissi", "desc": "Lyrical classical dance — Odisha temple tradition", "emoji": "🌊" }
+  },
+  {
+    "id": "madhubani_painting",
+    "tag": "🎭 Culture & Arts",
+    "headline": "Madhubani: When Bihar's Women Painted Their World",
+    "lede": "For centuries, women in Mithila drew on their walls not for decoration — but to tell the gods their prayers.",
+    "body": "Madhubani (or Mithila) painting originates in the Mithila region of Bihar, traditionally painted by women on mud walls during festivals and ceremonies. It uses natural colours derived from plants and minerals, with bold outlines and no blank spaces. Subjects include Hindu deities, nature, and wedding rituals.",
+    "upsc_angle": "GS-I Indian Culture: Madhubani received a GI tag (Geographical Indication) in 2007. It is listed alongside Warli and Pattachitra as major Indian folk painting styles — a regular MCQ cluster.",
+    "chips": ["📍 Mithila, Bihar", "🎨 GI tag 2007", "🌿 Natural colours", "🖼️ No blank space"],
+    "related_dance": { "name": "Jat-Jatin", "desc": "Folk dance of Mithila — Bihar", "emoji": "🌾" }
+  },
+  {
+    "id": "pattachitra",
+    "tag": "🎭 Culture & Arts",
+    "headline": "Pattachitra: Odisha's Storytelling on Cloth",
+    "lede": "In a world of screens, imagine telling the entire Ramayana with just brushstrokes on a piece of cloth.",
+    "body": "Pattachitra is a traditional scroll painting from Odisha (and also West Bengal's Kalighat style). The name means 'cloth picture' in Sanskrit. Artists use natural pigments and white stone powder, depicting mythological stories — especially those of Lord Jagannath. Each painting is outlined in chalk paste and filled with brilliant vegetable dyes.",
+    "upsc_angle": "GS-I Indian Culture: Pattachitra has a GI tag and is linked to the Jagannath cult of Odisha. Often paired with Madhubani (Bihar) and Warli (Maharashtra) in exam questions on Indian folk art.",
+    "chips": ["📍 Odisha", "🎨 Cloth scroll art", "🛕 Lord Jagannath", "🌿 Vegetable dyes"],
+    "related_dance": { "name": "Odissi", "desc": "Shares stories of Lord Jagannath with Pattachitra", "emoji": "🌊" }
+  },
+  {
+    "id": "kuchipudi",
+    "tag": "🎭 Culture & Arts",
+    "headline": "Kuchipudi: Andhra's Dance That Began as a Village Play",
+    "lede": "In a tiny Andhra village named Kuchipudi, men dressed as women and performed for gods — and accidentally created a classical art form.",
+    "body": "Kuchipudi is a classical dance-drama from Andhra Pradesh, originating in the village of Kuchipudi in the 17th century. Traditionally performed only by Brahmin men (even female roles), it combines pure dance (nritta), mime (abhinaya), and drama. It is unique for a sequence where the dancer balances on a brass plate while performing.",
+    "upsc_angle": "GS-I Indian Culture: Kuchipudi is one of the 8 classical dance forms recognised by the Sangeet Natak Akademi. The brass plate balance (tarangam) is a commonly cited distinguishing feature in MCQs.",
+    "chips": ["📍 Andhra Pradesh", "🔶 Brass plate balance", "🎭 Dance-drama", "🏛️ Sangeet Natak Akademi"],
+    "related_dance": { "name": "Kuchipudi", "desc": "Classical dance-drama — Andhra Pradesh", "emoji": "🔶" }
+  },
+  {
+    "id": "manipuri",
+    "tag": "🎭 Culture & Arts",
+    "headline": "Manipuri: The Gentle Giant of Classical Indian Dance",
+    "lede": "In the misty hills of Manipur, a dance form exists that is so soft, so flowing — it looks like the dancer is moving through water.",
+    "body": "Manipuri is a classical dance form from Manipur, deeply connected to the Vaishnavite tradition and the devotional worship of Radha and Krishna (Ras Lila). Unlike other classical forms, it avoids sharp footwork; movements are gentle, circular, and lyrical. The famous Ras Lila performances happen during full moon nights.",
+    "upsc_angle": "GS-I Indian Culture: Manipuri is one of the 8 classical dance forms. The Ras Lila tradition is a UNESCO Intangible Cultural Heritage — a common exam linkage between classical dance and UNESCO recognition.",
+    "chips": ["📍 Manipur", "🌕 Ras Lila", "☸️ Vaishnavite tradition", "🌊 No sharp footwork"],
+    "related_dance": { "name": "Manipuri", "desc": "Devotional Ras Lila dance — Manipur", "emoji": "🌸" }
+  }
+]

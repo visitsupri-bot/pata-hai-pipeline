@@ -1,0 +1,1636 @@
+[
+  {
+    "category": "Agri & Food",
+    "category_id": "agri",
+    "name": "Rice",
+    "value": "$32 Billion",
+    "volume": "55 Million Tons",
+    "brief": "Caloric foundation for billions. Supply corridors are highly sensitive to domestic export bans in major Asian producers.",
+    "india_role": [
+      {
+        "role": "exporter",
+        "share": "40% share",
+        "destinations": [
+          "WestAfrica",
+          "SoutheastAsia",
+          "MiddleEast",
+          "Egypt"
+        ]
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "India",
+        "shareLabel": "40% share",
+        "destinations": [
+          "WestAfrica",
+          "SoutheastAsia",
+          "MiddleEast",
+          "Egypt"
+        ]
+      },
+      {
+        "country": "Thailand",
+        "shareLabel": "17% share",
+        "destinations": [
+          "China",
+          "Japan",
+          "WestAfrica",
+          "MiddleEast"
+        ]
+      },
+      {
+        "country": "Vietnam",
+        "shareLabel": "14% share",
+        "destinations": [
+          "Philippines",
+          "China",
+          "WestAfrica",
+          "Indonesia"
+        ]
+      },
+      {
+        "country": "Pakistan",
+        "shareLabel": "8% share",
+        "destinations": [
+          "China",
+          "MiddleEast",
+          "NorthAfrica",
+          "Tanzania"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Agri & Food",
+    "category_id": "agri",
+    "name": "Sunflower Oil",
+    "value": "$8 Billion",
+    "volume": "24 Million Tons",
+    "brief": "Crucial edible vegetable oil. Black Sea transport corridors are vital for Asian and European consumption.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "Ukraine",
+        "share": "47% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Russia",
+        "share": "24% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Argentina",
+        "share": "8% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "Ukraine",
+        "shareLabel": "47% share",
+        "destinations": [
+          "India",
+          "Europe",
+          "Egypt",
+          "Turkey"
+        ]
+      },
+      {
+        "country": "Russia",
+        "shareLabel": "24% share",
+        "destinations": [
+          "India",
+          "Turkey",
+          "China",
+          "Egypt"
+        ]
+      },
+      {
+        "country": "Argentina",
+        "shareLabel": "8% share",
+        "destinations": [
+          "India",
+          "China",
+          "Europe",
+          "Egypt"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Agri & Food",
+    "category_id": "agri",
+    "name": "Sesame Oil & Seeds",
+    "value": "$4 Billion",
+    "volume": "1.5 Million Tons",
+    "brief": "Nutritious seed and oil staple spanning East African farming corridors and feeding processing hubs in East Asia.",
+    "india_role": [
+      {
+        "role": "exporter",
+        "share": "21% share",
+        "destinations": [
+          "China",
+          "Japan",
+          "USA",
+          "Germany"
+        ]
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "Sudan",
+        "shareLabel": "18% share",
+        "destinations": [
+          "China",
+          "Japan",
+          "SouthKorea",
+          "SaudiArabia"
+        ]
+      },
+      {
+        "country": "India",
+        "shareLabel": "21% share",
+        "destinations": [
+          "China",
+          "Japan",
+          "USA",
+          "Germany"
+        ]
+      },
+      {
+        "country": "Myanmar",
+        "shareLabel": "9% share",
+        "destinations": [
+          "China",
+          "Japan",
+          "Singapore",
+          "Thailand"
+        ]
+      },
+      {
+        "country": "Nigeria",
+        "shareLabel": "8% share",
+        "destinations": [
+          "Japan",
+          "China",
+          "SouthKorea",
+          "Germany"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Energy & Fuels",
+    "category_id": "energy",
+    "name": "Crude Oil",
+    "value": "$1.2 Trillion",
+    "volume": "45 Million bbl/day",
+    "brief": "The fundamental engine of transport and petrochemicals. Moves via critical ocean chokepoints and pipeline links.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "SaudiArabia",
+        "share": "13% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Russia",
+        "share": "11% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Iraq",
+        "share": "9% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "UAE",
+        "share": "7% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "SaudiArabia",
+        "shareLabel": "13% share",
+        "destinations": [
+          "China",
+          "Japan",
+          "India",
+          "SouthKorea"
+        ]
+      },
+      {
+        "country": "Russia",
+        "shareLabel": "11% share",
+        "destinations": [
+          "China",
+          "India",
+          "Turkey",
+          "Egypt"
+        ]
+      },
+      {
+        "country": "Iraq",
+        "shareLabel": "9% share",
+        "destinations": [
+          "China",
+          "India",
+          "SouthKorea",
+          "Italy"
+        ]
+      },
+      {
+        "country": "UAE",
+        "shareLabel": "7% share",
+        "destinations": [
+          "Japan",
+          "India",
+          "China",
+          "SouthKorea"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Energy & Fuels",
+    "category_id": "energy",
+    "name": "LNG (Liquefied Nat. Gas)",
+    "value": "$250 Billion",
+    "volume": "400 Million Tons",
+    "brief": "Natural gas cooled to -162°C to shrink volume 600-fold. Vital transition fuel for power generation.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "Qatar",
+        "share": "22% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "Qatar",
+        "shareLabel": "22% share",
+        "destinations": [
+          "Japan",
+          "SouthKorea",
+          "India",
+          "Europe"
+        ]
+      },
+      {
+        "country": "Australia",
+        "shareLabel": "21% share",
+        "destinations": [
+          "Japan",
+          "China",
+          "SouthKorea",
+          "Taiwan"
+        ]
+      },
+      {
+        "country": "USA",
+        "shareLabel": "12% share",
+        "destinations": [
+          "Europe",
+          "Japan",
+          "China",
+          "SouthKorea"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Energy & Fuels",
+    "category_id": "energy",
+    "name": "Thermal Coal",
+    "value": "$180 Billion",
+    "volume": "1.3 Billion Tons",
+    "brief": "Heavy dry bulk logistics. Declining in Western economies but heavily traded inside developing Asia's power grids.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "Australia",
+        "share": "29% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Indonesia",
+        "share": "25% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Russia",
+        "share": "15% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "Australia",
+        "shareLabel": "29% share",
+        "destinations": [
+          "India",
+          "Japan",
+          "SouthKorea",
+          "Taiwan"
+        ]
+      },
+      {
+        "country": "Indonesia",
+        "shareLabel": "25% share",
+        "destinations": [
+          "China",
+          "India",
+          "Japan",
+          "SouthKorea"
+        ]
+      },
+      {
+        "country": "Russia",
+        "shareLabel": "15% share",
+        "destinations": [
+          "China",
+          "Japan",
+          "SouthKorea",
+          "India"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Energy & Fuels",
+    "category_id": "energy",
+    "name": "Refined Petroleum Products",
+    "value": "$750 Billion",
+    "volume": "25 Million bbl/day",
+    "brief": "Gasoline, diesel, and aviation fuels processed at mega-refineries and distributed to regional consumers.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "Russia",
+        "share": "11% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "SaudiArabia",
+        "share": "9% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "USA",
+        "shareLabel": "14% share",
+        "destinations": [
+          "Mexico",
+          "Brazil",
+          "Chile",
+          "Netherlands"
+        ]
+      },
+      {
+        "country": "Russia",
+        "shareLabel": "11% share",
+        "destinations": [
+          "Turkey",
+          "China",
+          "India",
+          "Algeria"
+        ]
+      },
+      {
+        "country": "SaudiArabia",
+        "shareLabel": "9% share",
+        "destinations": [
+          "Japan",
+          "India",
+          "China",
+          "Singapore"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Energy & Fuels",
+    "category_id": "energy",
+    "name": "Solar PV Panels",
+    "value": "$55 Billion",
+    "volume": "320 GW/yr",
+    "brief": "Crystalline silicon solar cells shipped worldwide to meet international renewable energy deployment curves.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "China",
+        "share": "85% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "China",
+        "shareLabel": "85% share",
+        "destinations": [
+          "Europe",
+          "USA",
+          "Brazil",
+          "India"
+        ]
+      },
+      {
+        "country": "Vietnam",
+        "shareLabel": "4% share",
+        "destinations": [
+          "USA",
+          "Japan",
+          "Netherlands",
+          "Australia"
+        ]
+      },
+      {
+        "country": "Malaysia",
+        "shareLabel": "4% share",
+        "destinations": [
+          "USA",
+          "Germany",
+          "Japan",
+          "Australia"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Energy & Fuels",
+    "category_id": "energy",
+    "name": "Petcoke & Bitumen",
+    "value": "$22 Billion",
+    "volume": "90 Million Tons",
+    "brief": "Heavy-refinery residues. Petcoke is solid carbon fuel, while heavy bitumen requires heated holds to maintain liquid form.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "USA",
+        "share": "38% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Canada",
+        "share": "18% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "SaudiArabia",
+        "share": "12% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "USA",
+        "shareLabel": "38% share",
+        "destinations": [
+          "India",
+          "Turkey",
+          "China",
+          "Philippines"
+        ]
+      },
+      {
+        "country": "Canada",
+        "shareLabel": "18% share",
+        "destinations": [
+          "India",
+          "China",
+          "Netherlands",
+          "Japan"
+        ]
+      },
+      {
+        "country": "SaudiArabia",
+        "shareLabel": "12% share",
+        "destinations": [
+          "India",
+          "China",
+          "SouthKorea",
+          "Japan"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Metals & Minerals",
+    "category_id": "metals",
+    "name": "Copper Ore & Concentrate",
+    "value": "$140 Billion",
+    "volume": "24 Million Tons",
+    "brief": "Electrification's ultimate backbone. Chile and Peru control South America's immense metallic mining arcs.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "Chile",
+        "share": "27% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Peru",
+        "share": "11% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "DRC",
+        "share": "8% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "Chile",
+        "shareLabel": "27% share",
+        "destinations": [
+          "China",
+          "Germany",
+          "Japan",
+          "India"
+        ]
+      },
+      {
+        "country": "Peru",
+        "shareLabel": "11% share",
+        "destinations": [
+          "China",
+          "Japan",
+          "Germany",
+          "India"
+        ]
+      },
+      {
+        "country": "DRC",
+        "shareLabel": "8% share",
+        "destinations": [
+          "China",
+          "Japan",
+          "Germany",
+          "India"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Metals & Minerals",
+    "category_id": "metals",
+    "name": "Bauxite & Alumina",
+    "value": "$18 Billion",
+    "volume": "350 Million Tons",
+    "brief": "Raw material for primary aluminum smelting. Complex refining chains run from West Africa to global smelting hubs.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "Australia",
+        "share": "30% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Guinea",
+        "share": "25% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "Australia",
+        "shareLabel": "30% share",
+        "destinations": [
+          "China",
+          "India",
+          "Canada",
+          "UAE"
+        ]
+      },
+      {
+        "country": "Guinea",
+        "shareLabel": "25% share",
+        "destinations": [
+          "China",
+          "Russia",
+          "India",
+          "UAE"
+        ]
+      },
+      {
+        "country": "Brazil",
+        "shareLabel": "12% share",
+        "destinations": [
+          "Canada",
+          "Norway",
+          "China",
+          "USA"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Metals & Minerals",
+    "category_id": "metals",
+    "name": "Gold Bullion & Ore",
+    "value": "$420 Billion",
+    "volume": "4,800 Tons",
+    "brief": "Ultimate monetary reserve and jeweler safe haven. Refined heavily inside Swiss Swiss and UK gold vault networks.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "Switzerland",
+        "share": "25% re-export"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Australia",
+        "share": "12% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "USA",
+        "share": "10% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "Switzerland",
+        "shareLabel": "25% re-export",
+        "destinations": [
+          "USA",
+          "India",
+          "China",
+          "UK"
+        ]
+      },
+      {
+        "country": "Australia",
+        "shareLabel": "12% share",
+        "destinations": [
+          "China",
+          "Japan",
+          "Singapore",
+          "India"
+        ]
+      },
+      {
+        "country": "USA",
+        "shareLabel": "10% share",
+        "destinations": [
+          "Switzerland",
+          "India",
+          "UK",
+          "Japan"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Metals & Minerals",
+    "category_id": "metals",
+    "name": "Silver Ore & Metal",
+    "value": "$22 Billion",
+    "volume": "30,000 Tons",
+    "brief": "Double-duty industrial and precious metal. Surge in demand for solar PV panels drives massive consumption.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "Mexico",
+        "share": "23% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Peru",
+        "share": "15% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "China",
+        "share": "13% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "Mexico",
+        "shareLabel": "23% share",
+        "destinations": [
+          "USA",
+          "India",
+          "Japan",
+          "China"
+        ]
+      },
+      {
+        "country": "Peru",
+        "shareLabel": "15% share",
+        "destinations": [
+          "USA",
+          "Switzerland",
+          "India",
+          "Germany"
+        ]
+      },
+      {
+        "country": "China",
+        "shareLabel": "13% share",
+        "destinations": [
+          "Japan",
+          "SouthKorea",
+          "India",
+          "Germany"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Metals & Minerals",
+    "category_id": "metals",
+    "name": "Manganese Ore",
+    "value": "$8 Billion",
+    "volume": "60 Million Tons",
+    "brief": "Critical alloying metal in steelmaking and emerging battery cathode formats. Kalahari mines are crucial.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "SouthAfrica",
+        "share": "34% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Gabon",
+        "share": "19% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Australia",
+        "share": "15% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "SouthAfrica",
+        "shareLabel": "34% share",
+        "destinations": [
+          "China",
+          "SouthKorea",
+          "Japan",
+          "India"
+        ]
+      },
+      {
+        "country": "Gabon",
+        "shareLabel": "19% share",
+        "destinations": [
+          "China",
+          "Norway",
+          "India",
+          "Japan"
+        ]
+      },
+      {
+        "country": "Australia",
+        "shareLabel": "15% share",
+        "destinations": [
+          "China",
+          "SouthKorea",
+          "Japan",
+          "India"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Industrial",
+    "category_id": "industrial",
+    "name": "Crude & Specialty Steel",
+    "value": "$480 Billion",
+    "volume": "1.8 Billion Tons",
+    "brief": "Heavy physical structural backbone. Shipped as heavy slabs, rebar structures, or structural beams.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "China",
+        "share": "56% share"
+      },
+      {
+        "role": "exporter",
+        "share": "5% share",
+        "destinations": [
+          "UAE",
+          "Italy",
+          "Belgium",
+          "USA"
+        ]
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "China",
+        "shareLabel": "56% share",
+        "destinations": [
+          "SoutheastAsia",
+          "MiddleEast",
+          "Europe",
+          "India"
+        ]
+      },
+      {
+        "country": "Japan",
+        "shareLabel": "6% share",
+        "destinations": [
+          "China",
+          "SouthKorea",
+          "Thailand",
+          "USA"
+        ]
+      },
+      {
+        "country": "India",
+        "shareLabel": "5% share",
+        "destinations": [
+          "UAE",
+          "Italy",
+          "Belgium",
+          "USA"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Industrial",
+    "category_id": "industrial",
+    "name": "Ethylene & Polymers (Plastics)",
+    "value": "$120 Billion",
+    "volume": "160 Million Tons",
+    "brief": "Raw resin feedstock for general plastic manufacturing. High-volume container runs from chemical clusters.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "USA",
+        "share": "22% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "SaudiArabia",
+        "share": "10% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "China",
+        "share": "9% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "USA",
+        "shareLabel": "22% share",
+        "destinations": [
+          "China",
+          "Europe",
+          "Brazil",
+          "India"
+        ]
+      },
+      {
+        "country": "SaudiArabia",
+        "shareLabel": "10% share",
+        "destinations": [
+          "India",
+          "China",
+          "Europe",
+          "SoutheastAsia"
+        ]
+      },
+      {
+        "country": "China",
+        "shareLabel": "9% share",
+        "destinations": [
+          "SoutheastAsia",
+          "India",
+          "Europe",
+          "Japan"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Industrial",
+    "category_id": "industrial",
+    "name": "Chemical Fertilizers (NPK)",
+    "value": "$90 Billion",
+    "volume": "200 Million Tons",
+    "brief": "Foundational chemical blends powering global crop yields. Vital for global agricultural stability.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "China",
+        "share": "35% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Russia",
+        "share": "13% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Canada",
+        "share": "12% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "China",
+        "shareLabel": "35% share",
+        "destinations": [
+          "India",
+          "Brazil",
+          "SoutheastAsia",
+          "Egypt"
+        ]
+      },
+      {
+        "country": "Russia",
+        "shareLabel": "13% share",
+        "destinations": [
+          "Brazil",
+          "India",
+          "Europe",
+          "China"
+        ]
+      },
+      {
+        "country": "Canada",
+        "shareLabel": "12% share",
+        "destinations": [
+          "USA",
+          "Brazil",
+          "China",
+          "India"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Industrial",
+    "category_id": "industrial",
+    "name": "Sulfuric Acid & Base Chemicals",
+    "value": "$12 Billion",
+    "volume": "260 Million Tons",
+    "brief": "Ubiquitous corrosive industrial chemical. Carried in acid-resistant tank fleets under strict safety rules.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "China",
+        "share": "36% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Russia",
+        "share": "8% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "China",
+        "shareLabel": "36% share",
+        "destinations": [
+          "Brazil",
+          "India",
+          "SoutheastAsia",
+          "SouthKorea"
+        ]
+      },
+      {
+        "country": "USA",
+        "shareLabel": "11% share",
+        "destinations": [
+          "Canada",
+          "Mexico",
+          "Brazil",
+          "Chile"
+        ]
+      },
+      {
+        "country": "Russia",
+        "shareLabel": "8% share",
+        "destinations": [
+          "Finland",
+          "China",
+          "India",
+          "Turkey"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Industrial",
+    "category_id": "industrial",
+    "name": "Titanium Alloys & Sponge",
+    "value": "$9 Billion",
+    "volume": "250,000 Tons",
+    "brief": "Premium strength-to-weight structural titanium essential for high-stress aerospace engine fan blades.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "Russia",
+        "share": "13% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "Japan",
+        "shareLabel": "37% share",
+        "destinations": [
+          "Germany",
+          "USA",
+          "France",
+          "UK"
+        ]
+      },
+      {
+        "country": "USA",
+        "shareLabel": "19% share",
+        "destinations": [
+          "Germany",
+          "Japan",
+          "France",
+          "UK"
+        ]
+      },
+      {
+        "country": "Russia",
+        "shareLabel": "13% share",
+        "destinations": [
+          "China",
+          "India",
+          "Germany",
+          "Japan"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Consumer Goods",
+    "category_id": "consumer",
+    "name": "Smartphones & Tablets",
+    "value": "$420 Billion",
+    "volume": "1.4 Billion units",
+    "brief": "High value density cargo. Ships largely via scheduled cargo aircraft fleets to meet immediate seasonal shelf dates.",
+    "india_role": [
+      {
+        "role": "exporter",
+        "share": "12% share",
+        "destinations": [
+          "USA",
+          "UK",
+          "Germany",
+          "France"
+        ]
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "China",
+        "shareLabel": "72% share",
+        "destinations": [
+          "USA",
+          "Germany",
+          "UK",
+          "Japan"
+        ]
+      },
+      {
+        "country": "India",
+        "shareLabel": "12% share",
+        "destinations": [
+          "USA",
+          "UK",
+          "Germany",
+          "France"
+        ]
+      },
+      {
+        "country": "Vietnam",
+        "shareLabel": "8% share",
+        "destinations": [
+          "USA",
+          "Europe",
+          "Japan",
+          "SouthKorea"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Defense",
+    "category_id": "defense",
+    "name": "Fighter Aircraft & Combat Jets",
+    "value": "$25 Billion/yr",
+    "volume": "300 units/yr",
+    "brief": "Advanced frames like the F-35, Rafale, or Su-35. Moving to close military allies under strict government permits. SIPRI data.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "France",
+        "share": "11% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Russia",
+        "share": "12% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "USA",
+        "shareLabel": "55% share (SIPRI)",
+        "destinations": [
+          "Israel",
+          "UK",
+          "Australia",
+          "Japan",
+          "Poland"
+        ]
+      },
+      {
+        "country": "France",
+        "shareLabel": "11% share",
+        "destinations": [
+          "Egypt",
+          "Qatar",
+          "India",
+          "Greece"
+        ]
+      },
+      {
+        "country": "Russia",
+        "shareLabel": "12% share",
+        "destinations": [
+          "China",
+          "India",
+          "Algeria",
+          "Egypt"
+        ]
+      },
+      {
+        "country": "Sweden",
+        "shareLabel": "4% share",
+        "destinations": [
+          "Brazil",
+          "SouthAfrica",
+          "Poland",
+          "Hungary"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Defense",
+    "category_id": "defense",
+    "name": "Main Battle Tanks & AFVs",
+    "value": "$12 Billion/yr",
+    "volume": "2,000 units/yr",
+    "brief": "Abrams, Leopard, and K2 armored columns. Strategic land-power exports experiencing intense order waves in Europe.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "Russia",
+        "share": "14% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "USA",
+        "shareLabel": "28% share",
+        "destinations": [
+          "Poland",
+          "SaudiArabia",
+          "Australia",
+          "Iraq"
+        ]
+      },
+      {
+        "country": "Russia",
+        "shareLabel": "14% share",
+        "destinations": [
+          "India",
+          "Algeria",
+          "Egypt"
+        ]
+      },
+      {
+        "country": "Germany",
+        "shareLabel": "12% share",
+        "destinations": [
+          "Norway",
+          "Canada",
+          "Chile",
+          "Singapore"
+        ]
+      },
+      {
+        "country": "SouthKorea",
+        "shareLabel": "8% share",
+        "destinations": [
+          "Poland",
+          "Norway",
+          "Australia",
+          "UAE"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Defense",
+    "category_id": "defense",
+    "name": "Missile & Air Defense Systems",
+    "value": "$22 Billion/yr",
+    "volume": "1,500 systems/yr",
+    "brief": "Patriot, S-400, and combat-proven Iron Dome batteries. Extremely sensitive geostrategic shield alignments.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "Russia",
+        "share": "12% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Israel",
+        "share": "9% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "USA",
+        "shareLabel": "52% share",
+        "destinations": [
+          "SaudiArabia",
+          "SouthKorea",
+          "Japan",
+          "Israel"
+        ]
+      },
+      {
+        "country": "Russia",
+        "shareLabel": "12% share",
+        "destinations": [
+          "India",
+          "Turkey",
+          "China"
+        ]
+      },
+      {
+        "country": "Israel",
+        "shareLabel": "9% share",
+        "destinations": [
+          "India",
+          "Singapore",
+          "SouthKorea",
+          "USA"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Defense",
+    "category_id": "defense",
+    "name": "Military Drones & Loitering Munitions",
+    "value": "$14 Billion/yr",
+    "volume": "5,000+ units/yr",
+    "brief": "Tactical air systems like Reaper, Harop, or Bayraktar TB2. Redefining modern surveillance and strike vectors.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "Israel",
+        "share": "29% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "USA",
+        "shareLabel": "38% share",
+        "destinations": [
+          "UK",
+          "France",
+          "Italy",
+          "Japan"
+        ]
+      },
+      {
+        "country": "Israel",
+        "shareLabel": "29% share",
+        "destinations": [
+          "India",
+          "Morocco",
+          "SouthKorea",
+          "USA"
+        ]
+      },
+      {
+        "country": "Turkey",
+        "shareLabel": "12% share",
+        "destinations": [
+          "Ukraine",
+          "Poland",
+          "Qatar",
+          "Ethiopia"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Defense",
+    "category_id": "defense",
+    "name": "Attack & Transport Helicopters",
+    "value": "$10 Billion/yr",
+    "volume": "400 units/yr",
+    "brief": "Heavy transport frames like Chinook or Apache combat support crafts shipped disassembled in heavy aircraft hulls.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "Russia",
+        "share": "20% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "France",
+        "share": "13% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "USA",
+        "shareLabel": "40% share",
+        "destinations": [
+          "SaudiArabia",
+          "Australia",
+          "SouthKorea",
+          "Japan"
+        ]
+      },
+      {
+        "country": "Russia",
+        "shareLabel": "20% share",
+        "destinations": [
+          "India",
+          "Algeria",
+          "China",
+          "Egypt"
+        ]
+      },
+      {
+        "country": "France",
+        "shareLabel": "13% share",
+        "destinations": [
+          "UAE",
+          "India",
+          "Poland",
+          "Australia"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Defense",
+    "category_id": "defense",
+    "name": "Conventional Submarines",
+    "value": "$9 Billion/yr",
+    "volume": "8 hulls/yr",
+    "brief": "Multi-billion AIP submarines. Secretive defense transactions representing long industrial design agreements.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "France",
+        "share": "21% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Russia",
+        "share": "16% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "Germany",
+        "shareLabel": "26% share",
+        "destinations": [
+          "Israel",
+          "SouthKorea",
+          "Singapore",
+          "Greece"
+        ]
+      },
+      {
+        "country": "France",
+        "shareLabel": "21% share",
+        "destinations": [
+          "India",
+          "Chile",
+          "Morocco",
+          "Australia"
+        ]
+      },
+      {
+        "country": "Russia",
+        "shareLabel": "16% share",
+        "destinations": [
+          "India",
+          "Algeria",
+          "Vietnam",
+          "China"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Defense",
+    "category_id": "defense",
+    "name": "Small Arms & Ammunition",
+    "value": "$12 Billion/yr",
+    "volume": "1 Billion rounds/yr",
+    "brief": "Military rifles, carbines, and logistics rounds shipped inside heavily reinforced and sealed cargo batches.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "Russia",
+        "share": "14% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "Germany",
+        "share": "12% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "USA",
+        "shareLabel": "32% share",
+        "destinations": [
+          "SaudiArabia",
+          "Israel",
+          "Australia",
+          "UK"
+        ]
+      },
+      {
+        "country": "Russia",
+        "shareLabel": "14% share",
+        "destinations": [
+          "India",
+          "Algeria",
+          "Egypt",
+          "Vietnam"
+        ]
+      },
+      {
+        "country": "Germany",
+        "shareLabel": "12% share",
+        "destinations": [
+          "Poland",
+          "SaudiArabia",
+          "UAE",
+          "India"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Defense",
+    "category_id": "defense",
+    "name": "Radar & Electronic Warfare Systems",
+    "value": "$28 Billion/yr",
+    "volume": "800 units/yr",
+    "brief": "High-spec signal detection, array radars, and electronic spectrum jamming suites.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "Israel",
+        "share": "18% share"
+      },
+      {
+        "role": "importer_destination",
+        "from": "France",
+        "share": "11% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "USA",
+        "shareLabel": "42% share",
+        "destinations": [
+          "Japan",
+          "SouthKorea",
+          "Australia",
+          "Israel"
+        ]
+      },
+      {
+        "country": "Israel",
+        "shareLabel": "18% share",
+        "destinations": [
+          "India",
+          "Singapore",
+          "SouthKorea",
+          "Morocco"
+        ]
+      },
+      {
+        "country": "France",
+        "shareLabel": "11% share",
+        "destinations": [
+          "India",
+          "Egypt",
+          "Australia",
+          "Greece"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Defense",
+    "category_id": "defense",
+    "name": "Military Satellites & ISR Systems",
+    "value": "$35 Billion/yr",
+    "volume": "80 units/yr",
+    "brief": "Spy satellites, secure optical links, and synthetic aperture radar feeds put in low orbits.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "Israel",
+        "share": "12% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "USA",
+        "shareLabel": "65% share",
+        "destinations": [
+          "UK",
+          "Japan",
+          "SouthKorea",
+          "Australia"
+        ]
+      },
+      {
+        "country": "France",
+        "shareLabel": "15% share",
+        "destinations": [
+          "Germany",
+          "UAE",
+          "Morocco",
+          "Singapore"
+        ]
+      },
+      {
+        "country": "Israel",
+        "shareLabel": "12% share",
+        "destinations": [
+          "India",
+          "Singapore",
+          "SouthKorea",
+          "UAE"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Defense",
+    "category_id": "defense",
+    "name": "Autonomous & AI Weapon Systems",
+    "value": "$8 Billion/yr (est)",
+    "volume": "Classified capacity",
+    "brief": "Loitering tactical munitions, remote sea drones, and target-assigning neural suites.",
+    "india_role": [
+      {
+        "role": "importer_destination",
+        "from": "Israel",
+        "share": "30% share"
+      }
+    ],
+    "all_exporters": [
+      {
+        "country": "USA",
+        "shareLabel": "45% share",
+        "destinations": [
+          "UK",
+          "Australia",
+          "Japan",
+          "Ukraine"
+        ]
+      },
+      {
+        "country": "Israel",
+        "shareLabel": "30% share",
+        "destinations": [
+          "India",
+          "SouthKorea",
+          "Singapore",
+          "Germany"
+        ]
+      },
+      {
+        "country": "UK",
+        "shareLabel": "12% share",
+        "destinations": [
+          "Poland",
+          "SaudiArabia",
+          "UAE",
+          "Australia"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,163 @@
+#!/usr/bin/env bash
+# =============================================================================
+# deploy.sh — One-shot deployment for pata-hai-pipeline to GCP
+#
+# Usage:
+#   1. Fill in the CONFIG section below
+#   2. Run: gcloud auth login   (once, manually in your terminal)
+#   3. chmod +x deploy.sh && ./deploy.sh
+# =============================================================================
+
+set -euo pipefail
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CONFIG — fill these in before running
+# ─────────────────────────────────────────────────────────────────────────────
+PROJECT_ID="pata-hai-503907"
+GNEWS_API_KEY="your_gnews_key_here"
+GEMINI_API_KEY="your_gemini_key_here"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# FIXED CONFIG
+# ─────────────────────────────────────────────────────────────────────────────
+REGION="asia-south1"
+BUCKET_NAME="pata-hai-daily"
+AR_REPO="pata-hai"
+JOB_NAME="pata-hai-pipeline"
+SCHEDULER_JOB="pata-hai-daily-trigger"
+IMAGE="${REGION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/pipeline:latest"
+
+RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'; NC='\033[0m'
+info()  { echo -e "${GREEN}[INFO]${NC}  $*"; }
+warn()  { echo -e "${YELLOW}[WARN]${NC}  $*"; }
+error() { echo -e "${RED}[ERROR]${NC} $*"; exit 1; }
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 0. Validate config
+# ─────────────────────────────────────────────────────────────────────────────
+[[ -z "$PROJECT_ID"     ]] && error "PROJECT_ID is not set."
+[[ -z "$GNEWS_API_KEY"  ]] && error "GNEWS_API_KEY is not set."
+[[ -z "$GEMINI_API_KEY" ]] && error "GEMINI_API_KEY is not set."
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 1. Check gcloud installed
+# ─────────────────────────────────────────────────────────────────────────────
+if ! command -v gcloud &>/dev/null; then
+  error "gcloud not found. Install with: brew install --cask google-cloud-sdk"
+fi
+info "gcloud version: $(gcloud --version 2>&1 | head -1)"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 2. Verify already authenticated
+# ─────────────────────────────────────────────────────────────────────────────
+info "Checking GCP authentication..."
+ACTIVE_ACCOUNT=$(gcloud auth list --filter=status:ACTIVE --format="value(account)" 2>/dev/null)
+if [[ -z "$ACTIVE_ACCOUNT" ]]; then
+  error "Not authenticated. Run 'gcloud auth login' first, then re-run deploy.sh"
+fi
+info "Authenticated as: $ACTIVE_ACCOUNT"
+gcloud config set project "$PROJECT_ID" --quiet
+info "Active project: $(gcloud config get-value project)"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 3. Enable required APIs (all on one line — no backslash continuations)
+# ─────────────────────────────────────────────────────────────────────────────
+info "Enabling required GCP APIs..."
+gcloud services enable run.googleapis.com cloudscheduler.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com storage.googleapis.com aiplatform.googleapis.com --quiet
+
+# Grant compute SA Vertex AI access (needed for Cloud Run to call Vertex AI)
+PROJECT_NUMBER=$(gcloud projects describe "${PROJECT_ID}" --format='value(projectNumber)')
+info "Granting Vertex AI user role to compute service account..."
+gcloud projects add-iam-policy-binding "${PROJECT_ID}" --member="serviceAccount:${PROJECT_NUMBER}-compute@developer.gserviceaccount.com" --role="roles/aiplatform.user" --quiet 2>/dev/null || warn "aiplatform.user role may already be set."
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 4. Create GCS bucket
+# ─────────────────────────────────────────────────────────────────────────────
+if gcloud storage buckets describe "gs://${BUCKET_NAME}" &>/dev/null; then
+  warn "Bucket gs://${BUCKET_NAME} already exists — skipping."
+else
+  info "Creating GCS bucket gs://${BUCKET_NAME} in ${REGION}..."
+  gcloud storage buckets create "gs://${BUCKET_NAME}" --location="${REGION}" --uniform-bucket-level-access
+fi
+
+info "Making bucket publicly readable..."
+gcloud storage buckets add-iam-policy-binding "gs://${BUCKET_NAME}" --member=allUsers --role=roles/storage.objectViewer --quiet 2>/dev/null || warn "Public access policy may already exist."
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 5. Create Artifact Registry repository
+# ─────────────────────────────────────────────────────────────────────────────
+if gcloud artifacts repositories describe "${AR_REPO}" --location="${REGION}" &>/dev/null; then
+  warn "Artifact Registry repo '${AR_REPO}' already exists — skipping."
+else
+  info "Creating Artifact Registry repository '${AR_REPO}'..."
+  gcloud artifacts repositories create "${AR_REPO}" --repository-format=docker --location="${REGION}" --description="Pata Hai daily pipeline images"
+fi
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 6. Build & push Docker image via Cloud Build
+# ─────────────────────────────────────────────────────────────────────────────
+info "Building Docker image via Cloud Build (~3 minutes)..."
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR"
+gcloud builds submit --tag "${IMAGE}" --quiet
+info "Image pushed: ${IMAGE}"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 7. Create or update Cloud Run Job
+# ─────────────────────────────────────────────────────────────────────────────
+ENV_VARS="GNEWS_API_KEY=${GNEWS_API_KEY},GEMINI_API_KEY=${GEMINI_API_KEY},GCS_BUCKET_NAME=${BUCKET_NAME},USE_VERTEX=true,GOOGLE_CLOUD_PROJECT=${PROJECT_ID}"
+
+if gcloud run jobs describe "${JOB_NAME}" --region="${REGION}" &>/dev/null; then
+  info "Updating existing Cloud Run Job '${JOB_NAME}'..."
+  gcloud run jobs update "${JOB_NAME}" --image="${IMAGE}" --region="${REGION}" --set-env-vars="${ENV_VARS}" --max-retries=2 --task-timeout=300 --quiet
+else
+  info "Creating Cloud Run Job '${JOB_NAME}'..."
+  gcloud run jobs create "${JOB_NAME}" --image="${IMAGE}" --region="${REGION}" --set-env-vars="${ENV_VARS}" --max-retries=2 --task-timeout=300 --quiet
+fi
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 8. Test-execute the job once
+# ─────────────────────────────────────────────────────────────────────────────
+info "Running a test execution (generates today's daily.json)..."
+gcloud run jobs execute "${JOB_NAME}" --region="${REGION}" --wait --quiet
+
+TODAY=$(date +%Y-%m-%d)
+PUBLIC_URL="https://storage.googleapis.com/${BUCKET_NAME}/daily/${TODAY}.json"
+info "Verifying output at: ${PUBLIC_URL}"
+if curl -sf "$PUBLIC_URL" | python3 -m json.tool | grep -q '"date"'; then
+  info "daily.json verified successfully!"
+  echo ""
+  echo "  Preview URL: ${PUBLIC_URL}"
+  echo ""
+else
+  warn "Job ran but output not yet visible. Check logs:"
+  echo "  gcloud run jobs executions list --job=${JOB_NAME} --region=${REGION}"
+fi
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 9. Create Cloud Scheduler trigger (5:30 AM IST = 00:00 UTC)
+# ─────────────────────────────────────────────────────────────────────────────
+PROJECT_NUMBER=$(gcloud projects describe "${PROJECT_ID}" --format='value(projectNumber)')
+SA_EMAIL="${PROJECT_NUMBER}-compute@developer.gserviceaccount.com"
+JOB_URI="https://${REGION}-run.googleapis.com/apis/run.googleapis.com/v1/namespaces/${PROJECT_ID}/jobs/${JOB_NAME}:run"
+
+if gcloud scheduler jobs describe "${SCHEDULER_JOB}" --location="${REGION}" &>/dev/null; then
+  warn "Scheduler job '${SCHEDULER_JOB}' already exists — skipping."
+else
+  info "Creating Cloud Scheduler job (daily 5:30 AM IST / 00:00 UTC)..."
+  gcloud scheduler jobs create http "${SCHEDULER_JOB}" --schedule="0 0 * * *" --location="${REGION}" --uri="${JOB_URI}" --message-body='{}' --oauth-service-account-email="${SA_EMAIL}" --time-zone="UTC" --quiet
+fi
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Done
+# ─────────────────────────────────────────────────────────────────────────────
+echo ""
+echo -e "${GREEN}═══════════════════════════════════════════════════════${NC}"
+echo -e "${GREEN}  Pata Hai pipeline deployed successfully!${NC}"
+echo -e "${GREEN}═══════════════════════════════════════════════════════${NC}"
+echo ""
+echo "  Daily JSON : https://storage.googleapis.com/${BUCKET_NAME}/daily/YYYY-MM-DD.json"
+echo "  Job        : ${JOB_NAME} (${REGION})"
+echo "  Schedule   : Every day at 5:30 AM IST (00:00 UTC)"
+echo "  Manual run : gcloud run jobs execute ${JOB_NAME} --region=${REGION} --wait"
+echo ""

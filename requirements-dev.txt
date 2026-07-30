@@ -1,0 +1,4 @@
+# Local development only (Python 3.14 needs protobuf>=5.26 to avoid tp_new metaclass crash)
+# Do NOT use this in Docker — use requirements.txt
+-r requirements.txt
+protobuf>=5.26,<6

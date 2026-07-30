@@ -1,0 +1,158 @@
+{
+  "polity": [
+    {
+      "tag": "🏛️ Indian Polity",
+      "headline": "Directive Principles: The Goals India Set for Itself",
+      "lede": "The Constitution didn't just tell the government what it CAN'T do — it told it what it MUST try to do.",
+      "body": "Directive Principles of State Policy (DPSP), in Part IV of the Constitution (Articles 36–51), are non-justiciable guidelines that direct state policy toward social and economic justice. They are inspired by the Irish Constitution and can be broadly classified into Socialistic, Gandhian, and Liberal-Intellectual principles.",
+      "upsc_angle": "GS-II Polity: DPSPs vs Fundamental Rights conflict (Minerva Mills case, 1980) is a classic exam question. Article 44 (Uniform Civil Code) is especially topical.",
+      "chips": ["📜 Articles 36–51", "⚖️ Non-justiciable", "🇮🇪 Irish Constitution", "🏛️ Minerva Mills 1980"]
+    },
+    {
+      "tag": "🏛️ Indian Polity",
+      "headline": "The Preamble: India's Mission Statement in 85 Words",
+      "lede": "Before a single law was written, the framers of the Constitution asked: what kind of India do we want? The answer is 85 words long.",
+      "body": "The Preamble declares India a Sovereign, Socialist, Secular, Democratic Republic. 'Socialist' and 'Secular' were added by the 42nd Amendment (1976) during the Emergency. The Supreme Court ruled in the Kesavananda Bharati case (1973) that while Parliament can amend the Constitution, it cannot alter its 'Basic Structure' — of which the Preamble is a reflection.",
+      "upsc_angle": "GS-II Polity: The Preamble is not justiciable but is used to interpret other provisions. The addition of 'Socialist' and 'Secular' in 1976 and the Basic Structure doctrine are both standard MCQ topics.",
+      "chips": ["📜 42nd Amendment 1976", "🏛️ Basic Structure doctrine", "⚖️ Kesavananda Bharati 1973", "🇮🇳 85 words"]
+    },
+    {
+      "tag": "🏛️ Indian Polity",
+      "headline": "President's Rule: When a State Government Gets Fired",
+      "lede": "Imagine the central government walking into a state capital and saying: 'You're done. We're in charge now.' That's Article 356.",
+      "body": "Article 356 allows the President to dismiss a state government and impose Central rule if the state's constitutional machinery has broken down. It has been used over 100 times since Independence — often controversially. The S.R. Bommai case (1994) set major limits: President's Rule now requires parliamentary approval within two months and can be reviewed by courts.",
+      "upsc_angle": "GS-II Polity: Article 356 (President's Rule), the S.R. Bommai case (1994), and the role of the Governor as the Centre's agent in states are heavily tested topics in both Prelims and Mains.",
+      "chips": ["📜 Article 356", "🏛️ S.R. Bommai 1994", "⏱️ 100+ times imposed", "🏛️ Governor's role"]
+    }
+  ],
+  "env": [
+    {
+      "tag": "🌿 Environment",
+      "headline": "India's Biodiversity Hotspots: Where Life is Most at Risk",
+      "lede": "A hotspot isn't a busy place — it's a desperate one. These are the corners of Earth where thousands of species cling to survival.",
+      "body": "A biodiversity hotspot must have at least 1,500 endemic vascular plant species and have lost over 70% of its original habitat. India has 4 hotspots: the Western Ghats, Eastern Himalayas, Indo-Burma region, and Sundaland. The Western Ghats alone is home to over 5,000 plant species, 139 mammal species, and 508 bird species.",
+      "upsc_angle": "GS-III Environment: India's 4 hotspots, their endemic species, and conservation status are standard MCQ material. The Western Ghats report (Gadgil Committee, 2011) is also exam-relevant.",
+      "chips": ["🌿 4 Hotspots India", "🏔️ Western Ghats", "🐘 Eastern Himalayas", "🦋 1500+ endemic plants"]
+    },
+    {
+      "tag": "🌿 Environment",
+      "headline": "Paris Agreement: India's Climate Promise to the World",
+      "lede": "In 2015, 196 countries gathered in Paris and made a promise — to keep the planet from warming beyond 1.5°C. India made a big one.",
+      "body": "The Paris Agreement (2015) requires each country to submit Nationally Determined Contributions (NDCs) — voluntary climate targets. India's updated NDC pledges: 50% electricity from non-fossil sources by 2030, reduce GDP emission intensity by 45%, and create 2.5–3 billion tonnes of carbon sink through forests. India ratified the agreement in 2016.",
+      "upsc_angle": "GS-III Environment: Paris Agreement, NDCs, and India's climate targets are exam staples. Link to India's International Solar Alliance (ISA) and CDRI (Coalition for Disaster Resilient Infrastructure) — both India-led global initiatives.",
+      "chips": ["🌡️ 1.5°C target", "🇮🇳 50% renewables by 2030", "🌳 2.5 bn tonne carbon sink", "🤝 Ratified 2016"]
+    },
+    {
+      "tag": "🌿 Environment",
+      "headline": "Project Tiger: How India Saved Its Stripes",
+      "lede": "In 1973, India had fewer than 2,000 tigers left. Today, it has more than 3,600 — over 75% of the world's wild tigers.",
+      "body": "Project Tiger was launched in 1973 under Prime Minister Indira Gandhi, establishing 9 tiger reserves with strict no-human-activity core zones. The National Tiger Conservation Authority (NTCA) now oversees 53 tiger reserves. India's 2023 tiger census recorded 3,682 tigers — the highest ever — making India a global conservation success story.",
+      "upsc_angle": "GS-III Environment: Project Tiger, NTCA, tiger reserve locations, and India's tiger census are standard exam questions. Also link to the Wildlife Protection Act, 1972 — enacted one year before Project Tiger.",
+      "chips": ["🐅 3,682 tigers (2023)", "🛡️ 53 tiger reserves", "🏛️ NTCA oversight", "📜 Wildlife Act 1972"]
+    }
+  ],
+  "science": [
+    {
+      "tag": "🔬 Science & Tech",
+      "headline": "Chandrayaan-3: India's Moon Landing in 4 Minutes",
+      "lede": "On 23 August 2023, India became the first country to land near the lunar south pole — a place no one had ever touched.",
+      "body": "Chandrayaan-3's Vikram lander and Pragyan rover successfully landed near the Moon's south pole on 23 August 2023. The mission confirmed the presence of sulphur, oxygen, and other elements on the lunar surface. India became the 4th country to achieve a soft lunar landing (after USA, USSR, China) and the first to do so near the south pole.",
+      "upsc_angle": "GS-III Science & Technology: Chandrayaan-3 is a standard question. Know the difference from Chandrayaan-1 (discovered water molecules, 2008) and Chandrayaan-2 (partial success, 2019).",
+      "chips": ["🌕 South Pole landing", "🤖 Vikram + Pragyan", "🇮🇳 4th soft landing nation", "📅 23 Aug 2023"]
+    },
+    {
+      "tag": "🔬 Science & Tech",
+      "headline": "Aditya-L1: India's Eye on the Sun",
+      "lede": "While most of us can barely look at the sun for a second, ISRO sent a spacecraft to stare at it — from 1.5 million km away.",
+      "body": "Aditya-L1 was launched by ISRO in September 2023 and reached its destination — the Sun-Earth Lagrange Point 1 (L1) — in January 2024. From this stable gravitational point, it continuously observes the Sun's corona, solar winds, and flares without eclipse interruptions. It is India's first dedicated solar observatory.",
+      "upsc_angle": "GS-III Science & Technology: Aditya-L1 tests knowledge of Lagrange Points, space weather, and ISRO's expanding mission portfolio. Solar flares affecting satellite communication and power grids is an emerging UPSC topic.",
+      "chips": ["☀️ L1 Lagrange Point", "🌡️ Solar corona study", "🚀 ISRO Sept 2023", "🛰️ India's first solar mission"]
+    },
+    {
+      "tag": "🔬 Science & Tech",
+      "headline": "India's Quantum Mission: The Next Technological Leap",
+      "lede": "Classical computers use 0s and 1s. Quantum computers use both at the same time — and India just committed ₹6,000 crore to master them.",
+      "body": "India's National Quantum Mission (NQM), approved in 2023 with a budget of ₹6,003 crore over 8 years, aims to develop quantum computers, quantum communication, and quantum sensing. The mission targets 50–1,000 qubit quantum computers by 2031. Quantum computing can break current encryption standards, making it both a scientific and a national security priority.",
+      "upsc_angle": "GS-III Science & Technology: National Quantum Mission, qubits, and quantum cryptography are increasingly tested. Link to India's semiconductor mission and the broader push for technological self-reliance (Atmanirbhar Bharat).",
+      "chips": ["💻 ₹6,003 crore budget", "🔬 50–1000 qubits target", "🔐 Quantum cryptography", "📅 Approved 2023"]
+    }
+  ],
+  "geo": [
+    {
+      "tag": "🗺️ Geography",
+      "headline": "The Western Ghats: India's Rain Factory",
+      "lede": "Every monsoon, clouds hit a wall of mountains and pour. That wall is the reason South India is green.",
+      "body": "The Western Ghats run 1,600 km along India's western coast from Gujarat to Kerala. They act as a rain barrier — the windward western slopes receive heavy monsoon rainfall, while the leeward eastern side (rain shadow) is drier. They are older than the Himalayas and home to rivers like the Godavari, Krishna, and Cauvery.",
+      "upsc_angle": "GS-I Geography: Western Ghats as a biodiversity hotspot + rain shadow effect + source rivers are all tested. Also linked to Gadgil Committee and ESZ (Ecologically Sensitive Zones).",
+      "chips": ["📏 1600 km range", "🌧️ Rain shadow", "🌊 Godavari source", "🌿 UNESCO World Heritage"]
+    },
+    {
+      "tag": "🗺️ Geography",
+      "headline": "The Indo-Gangetic Plain: Where Civilisation Never Stopped",
+      "lede": "No other stretch of flat land on Earth has fed more people, hosted more empires, or shaped more history than the Indo-Gangetic Plain.",
+      "body": "The Indo-Gangetic Plain is a large alluvial plain formed by the Indus, Ganga, and Brahmaputra river systems, stretching across Pakistan, northern India, and Bangladesh. It covers 2.5 million km² and is home to over 1 billion people. The region's deep alluvial soil makes it one of the most fertile agricultural zones on Earth — producing over 50% of India's food grains.",
+      "upsc_angle": "GS-I Geography: Formation by Himalayan rivers, alluvial soil types (Bhangar vs. Khadar), and the economic importance of the Gangetic plains are standard Prelims topics. Link to Green Revolution geography.",
+      "chips": ["🌾 50% of India's food", "🌊 Indus-Ganga-Brahmaputra", "🗺️ 2.5 million km²", "🏙️ 1 billion+ people"]
+    },
+    {
+      "tag": "🗺️ Geography",
+      "headline": "The Indian Monsoon: Nature's Most Reliable Lifeline",
+      "lede": "Every June, 1.4 billion people look at the sky and wait. The monsoon is not just weather — it's India's economy arriving.",
+      "body": "The Indian monsoon is driven by differential heating of land and sea. The South-West monsoon (June–September) brings ~80% of India's annual rainfall, entering through Kerala's coast. The North-East monsoon (October–December) brings rain to Tamil Nadu and Andhra Pradesh. El Niño events in the Pacific suppress the monsoon, while La Niña enhances it.",
+      "upsc_angle": "GS-I Geography: Monsoon mechanism (differential heating, ITCZ, jet streams), onset over Kerala, El Niño/La Niña linkages, and retreat patterns are all heavily tested Prelims topics.",
+      "chips": ["🌧️ 80% rainfall SW monsoon", "📍 Onset over Kerala", "🌊 El Niño suppresses", "❄️ La Niña enhances"]
+    }
+  ],
+  "history": [
+    {
+      "tag": "⚔️ Ancient History",
+      "headline": "The Maurya Empire: India's First Superpower",
+      "lede": "For the first time in history, almost all of the Indian subcontinent was ruled by a single man from a single throne.",
+      "body": "The Maurya Empire (321–185 BCE), founded by Chandragupta Maurya with Chanakya's guidance, was ancient India's largest and most powerful empire. Ashoka the Great (268–232 BCE) expanded it to its greatest extent after the Kalinga War, after which he embraced Buddhism and spread Dhamma across Asia.",
+      "upsc_angle": "GS-I Ancient History: Maurya administrative system (amatyas, spies, provincial governors), Ashoka's Dhamma, rock edicts, and the Arthashastra are heavily tested. Kalinga War = modern Odisha.",
+      "chips": ["🏛️ 321–185 BCE", "⚔️ Kalinga War", "☸️ Ashoka's Dhamma", "📜 Arthashastra"]
+    },
+    {
+      "tag": "⚔️ Ancient History",
+      "headline": "The Gupta Empire: India's Golden Age of Science and Art",
+      "lede": "When Europe was in the Dark Ages, India was calculating the value of pi, writing plays in Sanskrit, and sculpting the Ajanta caves.",
+      "body": "The Gupta Empire (320–550 CE) is considered India's Golden Age — a period of remarkable achievement in mathematics, astronomy, literature, and art. Aryabhata calculated the value of pi and proposed that the Earth rotates on its axis. Kalidasa wrote Abhijnanasakuntalam. The decimal system and concept of zero were fully developed in this period.",
+      "upsc_angle": "GS-I Ancient History: Gupta-era achievements in science (Aryabhata), literature (Kalidasa), and art (Ajanta, Ellora) are standard exam questions. The decimal-zero system's origins are a common MCQ.",
+      "chips": ["📐 Aryabhata & pi", "0️⃣ Decimal + zero system", "🎭 Kalidasa's plays", "🏛️ 320–550 CE"]
+    },
+    {
+      "tag": "⚔️ Ancient History",
+      "headline": "The Indus Valley Civilisation: The Mystery That Redefines India",
+      "lede": "4,500 years ago, a city existed that had indoor plumbing, planned streets, and standard weights — while the rest of the world was still figuring out wheels.",
+      "body": "The Indus Valley Civilisation (3300–1300 BCE), also called the Harappan Civilisation, spanned modern-day Pakistan and northwest India. Major sites include Mohenjo-daro, Harappa, Dholavira, and Lothal. It had advanced urban planning — grid streets, covered drains, granaries, and standardised bricks. The script remains undeciphered.",
+      "upsc_angle": "GS-I Ancient History: IVC's urban features (Great Bath, granary, drainage), key sites (Dholavira in Gujarat, Lothal as port city), and the undeciphered script are all standard MCQs. Dholavira was declared a UNESCO World Heritage Site in 2021.",
+      "chips": ["🏙️ 3300–1300 BCE", "🚿 Advanced drainage", "🔠 Script undeciphered", "🌍 UNESCO 2021 Dholavira"]
+    }
+  ],
+  "social": [
+    {
+      "tag": "🤝 Social Issues",
+      "headline": "Gender Pay Gap in India: What the Numbers Actually Say",
+      "lede": "For every ₹100 a man earns in India, a woman earns ₹63 — but the reason is more complex than most people think.",
+      "body": "India's gender pay gap stands at approximately 37% (ILO, 2023). Key drivers include occupational segregation (women concentrated in lower-paid sectors), unpaid care work, lower education access in rural areas, and discrimination. The Maternity Benefit Act (2017) mandated 26 weeks of paid maternity leave but also reduced hiring of women at some firms.",
+      "upsc_angle": "GS-II Social Justice: Gender pay gap, women's labour force participation rate (~25% India vs ~48% global), and schemes like MGNREGS's 33% women reservation are standard. Maternity Benefit Act 2017 amendments are exam-relevant.",
+      "chips": ["⚖️ 37% pay gap", "👩 25% LFPR India", "📜 Maternity Act 2017", "🌍 ILO 2023 data"]
+    },
+    {
+      "tag": "🤝 Social Issues",
+      "headline": "Child Labour in India: Progress Made, Miles to Go",
+      "lede": "India has halved child labour in 20 years — but 5.8 million children are still working instead of studying.",
+      "body": "India has approximately 5.8 million child labourers (Census 2011 data; more recent estimates vary). The Child Labour (Prohibition and Regulation) Amendment Act, 2016 completely banned work by children below 14 and restricted work for 14–18 year olds in hazardous industries. Despite progress, poverty, low school quality, and social norms continue to drive child labour — particularly in agriculture, brick kilns, and domestic work.",
+      "upsc_angle": "GS-II Social Justice: Child Labour Act 2016, Article 24 (prohibition of child labour), and schemes like PENCIL portal and NCLP (National Child Labour Project) are exam-relevant. Link to India's SDG-8 (Decent Work) commitments.",
+      "chips": ["👶 5.8 mn child labourers", "📜 CLPRA 2016", "🖥️ PENCIL portal", "🏭 Hazardous industry ban"]
+    },
+    {
+      "tag": "🤝 Social Issues",
+      "headline": "India's Literacy Gap: Who's Still Being Left Behind?",
+      "lede": "India's literacy rate crossed 77% — but that number hides a story about who is still in the dark.",
+      "body": "India's overall literacy rate is ~77% (Census 2011). The gender gap is stark: male literacy is ~84%, female literacy is ~70%. State disparities are extreme: Kerala leads at ~94%, while Bihar lags at ~62%. The National Education Policy 2020 (NEP) aims for universal foundational literacy by Grade 3. Adult literacy programmes like ULLAS (New India Literacy Programme) target functional literacy for 5 crore adults by 2027.",
+      "upsc_angle": "GS-II Social Justice & Education: NEP 2020, ULLAS programme, Right to Education Act (Article 21A, 6–14 years), and Kerala's literacy model are all standard exam topics. Male-female and urban-rural literacy gaps are common data-based questions.",
+      "chips": ["📚 77% overall literacy", "♀️ 70% female vs 84% male", "📍 Kerala 94%, Bihar 62%", "📜 NEP 2020"]
+    }
+  ]
+}
