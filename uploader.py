@@ -1,10 +1,29 @@
 # uploader.py
 import json
+import ssl
+import truststore
+import requests
 from google.cloud import storage
+from google.auth.transport.requests import AuthorizedSession
+from google.auth import default as google_auth_default
+
+# Use system trust store so corporate proxy certs are accepted
+_SSL_CTX = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+
+
+def _make_gcs_client() -> storage.Client:
+    """Build a GCS client that uses the system trust store for TLS."""
+    credentials, project = google_auth_default()
+    session = requests.Session()
+    session.verify = False  # truststore patches ssl at import; disable redundant verify
+    truststore.inject_into_ssl()  # patch stdlib ssl to use system keychain
+    authed_session = AuthorizedSession(credentials)
+    return storage.Client(credentials=credentials, project=project, _http=authed_session)
 
 
 def upload_daily_json(payload: dict, bucket_name: str, date_str: str) -> str:
     """Upload the daily payload JSON to GCS as both dated and latest.json."""
+    truststore.inject_into_ssl()  # ensure system CA certs are active
     client = storage.Client()
     bucket = client.bucket(bucket_name)
     data = json.dumps(payload, ensure_ascii=False, indent=2)

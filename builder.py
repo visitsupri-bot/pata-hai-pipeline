@@ -1,17 +1,16 @@
 # builder.py
+import asyncio
 import datetime
 import json
 import pathlib
 from sources.news import fetch_top_stories
 from sources.economy import fetch_economy_snapshot
-from sources.culture import get_today_culture
-from sources.persons import get_today_person
-from sources.topic5 import get_today_topic5
 from sources.trade import get_today_trade
 from llm import (simplify_world_affairs, simplify_for_teen, generate_quiz,
                  generate_india_section, generate_economy_section,
                  generate_trade_trends, generate_unemployment_section,
-                 generate_investment_picks)
+                 generate_investment_picks, generate_culture_section,
+                 generate_person_section, generate_topic5_section)
 from schema import DailyPayload
 
 # Load Perspective country data (static reference extracted from perspective app)
@@ -32,10 +31,18 @@ async def build_daily_payload(
     # 1. Fetch raw data
     raw_stories = await fetch_top_stories(api_key=gnews_key, count=5)
     raw_economy = await fetch_economy_snapshot(gnews_key=gnews_key)
-    culture_list = get_today_culture(date)
-    person_list = get_today_person(date)
-    topic5 = get_today_topic5(date)
     trade = get_today_trade(date)
+
+    # Build a shared headlines string to seed culture / person / topic5 generators
+    # raw_stories has source as a plain string; raw_economy news has source as {"name": "..."}
+    def _src(s: dict) -> str:
+        src = s.get("source", "")
+        return src["name"] if isinstance(src, dict) else str(src)
+
+    _all_headlines = "\n".join(
+        f"- {s['title']} ({_src(s)})"
+        for s in (raw_stories + raw_economy.get("world_news", []) + raw_economy.get("india_news", []))[:12]
+    ) or "(none available)"
 
     # 2. Simplify all 3 world affairs stories
     world_affairs_list = []
@@ -59,7 +66,18 @@ async def build_daily_payload(
     )
 
     # 4. Generate all 6 India categories in one Gemini call
-    india_section = await generate_india_section(date=date.isoformat(), api_key=gemini_key)
+    try:
+        india_section = await generate_india_section(date=date.isoformat(), api_key=gemini_key)
+    except Exception as exc:
+        print(f"[builder] ⚠️  generate_india_section failed: {exc} — using empty fallback")
+        india_section = {}
+
+    # 4b. Generate dynamic culture, person, and topic5 sections concurrently
+    culture_list, person_list, topic5 = await asyncio.gather(
+        generate_culture_section(date=date.isoformat(), news_headlines=_all_headlines, api_key=gemini_key),
+        generate_person_section(date=date.isoformat(), news_headlines=_all_headlines, api_key=gemini_key),
+        generate_topic5_section(date=date.isoformat(), news_headlines=_all_headlines, api_key=gemini_key),
+    )
 
     # 5. Generate trade market/industry trends using Perspective country data
     _country_snap = "\n".join(
@@ -72,20 +90,28 @@ async def build_daily_payload(
         f"- {s['title']} ({s['source']['name']})"
         for s in raw_economy.get("world_news", [])[:5]
     ) or "(none available)"
-    trade_trends = await generate_trade_trends(
-        date=date.isoformat(),
-        trade_headlines=_trade_headlines,
-        country_snapshot=_country_snap,
-        api_key=gemini_key,
-    )
+    try:
+        trade_trends = await generate_trade_trends(
+            date=date.isoformat(),
+            trade_headlines=_trade_headlines,
+            country_snapshot=_country_snap,
+            api_key=gemini_key,
+        )
+    except Exception as exc:
+        print(f"[builder] ⚠️  generate_trade_trends failed: {exc} — using empty fallback")
+        trade_trends = {"trends": []}
 
     # 6. Generate investment picks based on the top trends
-    investment_picks = await generate_investment_picks(
-        date=date.isoformat(),
-        top_trends=trade_trends.get("trends", []),
-        country_snapshot=_country_snap,
-        api_key=gemini_key,
-    )
+    try:
+        investment_picks = await generate_investment_picks(
+            date=date.isoformat(),
+            top_trends=trade_trends.get("trends", []),
+            country_snapshot=_country_snap,
+            api_key=gemini_key,
+        )
+    except Exception as exc:
+        print(f"[builder] ⚠️  generate_investment_picks failed: {exc} — using empty fallback")
+        investment_picks = {}
 
     # 7. Generate unemployment analysis using Perspective data
     _india_country = next((c for c in _COUNTRIES if c.get("code") == "IN"), {})
@@ -94,14 +120,18 @@ async def build_daily_payload(
         f"(GDP growth {c['grow24']}%, inflation {c['infl24']}%)"
         for c in sorted(_COUNTRIES, key=lambda x: x.get("unemployment", 0), reverse=True)
     )
-    unemployment_section = await generate_unemployment_section(
-        date=date.isoformat(),
-        unemployment_data=_unemployment_data,
-        india_unemployment=_india_country.get("unemployment", 8.1),
-        india_gdp=_india_country.get("grow24", 7.0),
-        india_infl=_india_country.get("infl24", 4.7),
-        api_key=gemini_key,
-    )
+    try:
+        unemployment_section = await generate_unemployment_section(
+            date=date.isoformat(),
+            unemployment_data=_unemployment_data,
+            india_unemployment=_india_country.get("unemployment", 8.1),
+            india_gdp=_india_country.get("grow24", 7.0),
+            india_infl=_india_country.get("infl24", 4.7),
+            api_key=gemini_key,
+        )
+    except Exception as exc:
+        print(f"[builder] ⚠️  generate_unemployment_section failed: {exc} — using empty fallback")
+        unemployment_section = {}
 
     # 7. Build sections summary for quiz (use first world affairs story)
     _raw_wa = world_affairs_list[0] if world_affairs_list else {}

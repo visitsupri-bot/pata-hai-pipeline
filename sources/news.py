@@ -73,7 +73,8 @@ async def fetch_top_stories(
         )
 
     if not world_arts and not india_arts:
-        raise ValueError("GNews returned no articles")
+        print("[news] GNews returned no articles (rate-limited or unavailable) — proceeding with Gemini-only generation")
+        return []
 
     # Deduplicate: prefer India-angle articles; fill with world articles
     seen: set[str] = set()

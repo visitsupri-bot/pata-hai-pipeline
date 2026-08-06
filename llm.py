@@ -15,7 +15,7 @@ from google import genai
 from google.genai import types
 from schema import SectionContent, WorldAffairsSection, QuizQuestion
 
-_MODEL = "gemini-3.5-flash"
+_MODEL = "gemini-2.5-flash"
 
 # ---------------------------------------------------------------------------
 # Prompt templates
@@ -44,6 +44,11 @@ Return a SINGLE JSON object with these exact fields:
   "india_impact": "<one crisp sentence: the specific consequence for India — economy, security, diplomacy, or environment>",
   "upsc_angle": "<one sentence: exact GS paper (GS1/GS2/GS3) + specific syllabus topic this falls under>",
   "chips": ["<emoji + country/org>", "<emoji + theme>", "<emoji + UPSC topic tag>"],
+  "explore_more": [
+    {{"label": "<source name>", "url": "<actual search URL for this topic>"}},
+    {{"label": "<source name>", "url": "<actual search URL for this topic>"}},
+    {{"label": "<source name>", "url": "<actual search URL for this topic>"}}
+  ],
   "perspectives": [
     {{
       "lean": "right",
@@ -67,6 +72,7 @@ Rules:
 - "upsc_angle" must cite the GS paper number and a named syllabus topic.
 - Perspective "angle" is DESCRIPTIVE — describe the framing without endorsing it.
 - Simple English. Spell out all acronyms on first use.
+- "explore_more": generate 2-3 reference links relevant to this specific story. Use Google News search (https://news.google.com/search?q=URL_ENCODED_QUERY), Wikipedia search, and for India stories also PIB (https://www.pib.gov.in). URL-encode all query terms (spaces → +). Real working URLs only.
 - Return ONLY valid JSON. No markdown fences. No extra text.
 """
 
@@ -136,7 +142,11 @@ Generate a JSON object with this exact structure:
       "lede": "<punchy hook for a teenager>",
       "body": "<3 sentences: what happened, global context, India's connection>",
       "upsc_angle": "<GS paper number + named syllabus topic>",
-      "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"]
+      "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
+      "explore_more": [
+        {{"label": "<source name>", "url": "<actual search URL for this topic>"}},
+        {{"label": "<source name>", "url": "<actual search URL for this topic>"}}
+      ]
     }}
   ],
   "india_stories": [
@@ -146,7 +156,12 @@ Generate a JSON object with this exact structure:
       "lede": "<punchy hook for a teenager>",
       "body": "<3 sentences: what happened, context, impact on common Indians>",
       "upsc_angle": "<GS paper number + named syllabus topic>",
-      "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"]
+      "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
+      "explore_more": [
+        {{"label": "<source name>", "url": "<actual search URL for this topic>"}},
+        {{"label": "<source name>", "url": "<actual search URL for this topic>"}},
+        {{"label": "<source name>", "url": "<actual search URL for this topic>"}}
+      ]
     }}
   ]
 }}
@@ -157,6 +172,7 @@ Rules:
 - upsc_angle must cite GS paper number and a named syllabus topic.
 - market_mood must be grounded in the live data and headlines.
 - Simple English. Explain all acronyms.
+- "explore_more": generate 2-3 reference links relevant to each specific story. Use Google News search (https://news.google.com/search?q=URL_ENCODED_QUERY), Wikipedia search, and for India stories also PIB (https://www.pib.gov.in). URL-encode all query terms (spaces → +). Real working URLs only.
 - Return ONLY valid JSON. No markdown fences. No extra text.
 """
 
@@ -189,7 +205,12 @@ Return this EXACT JSON structure:
       "world_impact": "<2 sentences: what is driving this sector globally and which countries/companies are winning>",
       "india_impact": "<2 sentences: India's specific position — opportunity, risk, or current policy response>",
       "upsc_angle": "<GS paper number + named syllabus topic>",
-      "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"]
+      "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
+      "explore_more": [
+        {{"label": "<source name>", "url": "<actual search URL for this topic>"}},
+        {{"label": "<source name>", "url": "<actual search URL for this topic>"}},
+        {{"label": "<source name>", "url": "<actual search URL for this topic>"}}
+      ]
     }}
   ]
 }}
@@ -202,6 +223,7 @@ Rules:
 - upsc_angle must cite GS paper number and a named syllabus topic.
 - performance label should feel like a live market ticker — concise and punchy.
 - Simple English. Explain all acronyms.
+- "explore_more": generate 2-3 reference links relevant to each specific sector/trend. Use Google News search (https://news.google.com/search?q=URL_ENCODED_QUERY), Wikipedia search, and PIB for India-specific angles (https://www.pib.gov.in). URL-encode all query terms (spaces → +). Real working URLs only.
 - Return ONLY valid JSON. No markdown fences. No extra text.
 """
 
@@ -324,7 +346,12 @@ Generate a JSON object with this EXACT structure:
     "lede": "<one punchy hook for a teenager>",
     "body": "<3 sentences: global situation, what's driving it, India's specific challenge with high unemployment despite high GDP growth>",
     "upsc_angle": "<GS paper number + named syllabus topic>",
-    "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"]
+    "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
+    "explore_more": [
+      {{"label": "<source name>", "url": "<actual search URL for this topic>"}},
+      {{"label": "<source name>", "url": "<actual search URL for this topic>"}},
+      {{"label": "<source name>", "url": "<actual search URL for this topic>"}}
+    ]
   }}
 }}
 
@@ -333,6 +360,7 @@ Rules:
 - Reference at least 2 specific countries from the data in the body.
 - upsc_angle must cite GS paper number and named syllabus topic (e.g. GS1 Social Issues or GS3 Economy).
 - Simple English. Explain all acronyms.
+- "explore_more": generate 2-3 reference links relevant to unemployment and labour issues. Use Google News search (https://news.google.com/search?q=URL_ENCODED_QUERY), Wikipedia search, and PIB (https://www.pib.gov.in) for India-specific links. URL-encode all query terms (spaces → +). Real working URLs only.
 - Return ONLY valid JSON. No markdown fences.
 """
 
@@ -354,7 +382,8 @@ Return this exact JSON structure:
     "lede": "<one punchy hook sentence for a teenager>",
     "body": "<3 sentences: what happened, context, significance for India>",
     "upsc_angle": "<GS paper number + named syllabus topic>",
-    "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"]
+    "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
+    "explore_more": [{"label": "<source>", "url": "<URL>"}, {"label": "<source>", "url": "<URL>"}]
   }},
   "economy": {{
     "tag": "📊 INDIAN ECONOMY",
@@ -362,7 +391,8 @@ Return this exact JSON structure:
     "lede": "<one punchy hook sentence for a teenager>",
     "body": "<3 sentences: what happened, context, significance for India>",
     "upsc_angle": "<GS paper number + named syllabus topic>",
-    "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"]
+    "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
+    "explore_more": [{"label": "<source>", "url": "<URL>"}, {"label": "<source>", "url": "<URL>"}]
   }},
   "social": {{
     "tag": "🤝 SOCIAL ISSUES",
@@ -370,7 +400,8 @@ Return this exact JSON structure:
     "lede": "<one punchy hook sentence for a teenager>",
     "body": "<3 sentences: what happened, context, significance for India>",
     "upsc_angle": "<GS paper number + named syllabus topic>",
-    "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"]
+    "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
+    "explore_more": [{"label": "<source>", "url": "<URL>"}, {"label": "<source>", "url": "<URL>"}]
   }},
   "security": {{
     "tag": "🛡️ SECURITY & DEFENCE",
@@ -378,7 +409,8 @@ Return this exact JSON structure:
     "lede": "<one punchy hook sentence for a teenager>",
     "body": "<3 sentences: what happened, context, significance for India>",
     "upsc_angle": "<GS paper number + named syllabus topic>",
-    "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"]
+    "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
+    "explore_more": [{"label": "<source>", "url": "<URL>"}, {"label": "<source>", "url": "<URL>"}]
   }},
   "science": {{
     "tag": "🚀 SCIENCE & TECHNOLOGY",
@@ -386,7 +418,8 @@ Return this exact JSON structure:
     "lede": "<one punchy hook sentence for a teenager>",
     "body": "<3 sentences: what happened, context, significance for India>",
     "upsc_angle": "<GS paper number + named syllabus topic>",
-    "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"]
+    "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
+    "explore_more": [{"label": "<source>", "url": "<URL>"}, {"label": "<source>", "url": "<URL>"}]
   }},
   "environment": {{
     "tag": "🌿 ENVIRONMENT & DISASTERS",
@@ -394,7 +427,8 @@ Return this exact JSON structure:
     "lede": "<one punchy hook sentence for a teenager>",
     "body": "<3 sentences: what happened, context, significance for India>",
     "upsc_angle": "<GS paper number + named syllabus topic>",
-    "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"]
+    "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
+    "explore_more": [{"label": "<source>", "url": "<URL>"}, {"label": "<source>", "url": "<URL>"}]
   }}
 }}
 
@@ -634,6 +668,181 @@ async def generate_unemployment_section(
         india_gdp=india_gdp,
         india_infl=india_infl,
     )
+    text = await _call_gemini(api_key, prompt)
+    return json.loads(_extract_json(text))
+
+
+# ---------------------------------------------------------------------------
+# Culture prompt
+# ---------------------------------------------------------------------------
+
+_CULTURE_PROMPT = """
+You are writing a daily Culture & Arts briefing for a 16-year-old Indian UPSC aspirant.
+
+Today's date: {date}
+
+Recent world news headlines (use as inspiration for cultural angles where relevant):
+{news_headlines}
+
+Generate a JSON array of exactly 3 culture/arts entries covering DIFFERENT domains.
+Each entry must spotlight something genuinely newsworthy or interesting happening TODAY or very recently.
+
+Domains to rotate across (pick 3 varied ones today):
+- 🎵 World Music (global genres, artists, concerts, music movements — not only Indian)
+- 💃 Dance & Performance (classical, folk, contemporary, global dance forms)
+- 🕉️ Spirituality & Philosophy (world religions, festivals, philosophical thought, rituals)
+- 🌍 World Cultures (traditions, cultural events, UNESCO heritage, intercultural exchange)
+- 🎨 Visual Arts & Architecture (paintings, sculpture, monuments, art movements)
+- 🎭 Theatre & Cinema (global films, theatre traditions, storytelling forms)
+- 📚 Literature & Language (authors, books, oral traditions, endangered languages)
+
+Return a JSON array of 3 objects, each with this exact structure:
+{{
+  "tag": "<emoji + domain label, e.g. '🎵 World Music'>",
+  "headline": "<catchy 10-word headline>",
+  "lede": "<one punchy sentence that hooks a teenager>",
+  "body": "<3 sentences: what/who it is, global context, why it matters for UPSC or general awareness>",
+  "upsc_angle": "<GS paper number + specific syllabus topic>",
+  "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
+  "related_dance": {{
+    "name": "<name of related art form or movement>",
+    "desc": "<one short phrase describing it>",
+    "emoji": "<single emoji>"
+  }},
+  "explore_more": [{{"label": "<source>", "url": "<URL>"}}, {{"label": "<source>", "url": "<URL>"}}]
+}}
+
+Rules:
+- All 3 entries must cover DIFFERENT domains from the list above.
+- At least one entry must be non-Indian (global culture/music/art).
+- At least one entry must connect to a current event or recent development.
+- Simple English. Spell out all acronyms.
+- upsc_angle must cite a GS paper number and a named topic.
+- "explore_more": generate 2-3 reference links. Use Google News (https://news.google.com/search?q=URL_ENCODED_QUERY), Wikipedia (https://en.wikipedia.org/wiki/Special:Search?search=URL_ENCODED_TOPIC), and for Indian art/culture also PIB (https://pib.gov.in). URL-encode all query terms (spaces → +). Real working URLs only.
+- Return ONLY a valid JSON array. No markdown fences. No extra text.
+"""
+
+# ---------------------------------------------------------------------------
+# Person prompt
+# ---------------------------------------------------------------------------
+
+_PERSON_PROMPT = """
+You are writing a daily "Person of the Day" briefing for a 16-year-old Indian UPSC aspirant.
+
+Today's date: {date}
+
+Recent world news headlines (draw on these to surface people in the news today):
+{news_headlines}
+
+Generate a JSON array of exactly 3 person profiles covering DIVERSE walks of life.
+Profiles must span different ages, nationalities, genders, and fields.
+
+Diversity guidelines (mix across the 3 profiles):
+- Age: include at least one young person (under 25) — child prodigy, young athlete, teen activist
+- Fields: science, arts, sports, politics, business, social change, exploration, literature, technology
+- Geography: at least one non-Indian, at least one Indian
+- Era: mostly living people; one may be a recently rediscovered or newly celebrated historical figure
+
+Return a JSON array of 3 objects, each with this exact structure:
+{{
+  "tag": "🌟 Person of the Day",
+  "headline": "<10-word headline about what makes them remarkable>",
+  "lede": "<one sentence that makes a teenager curious to learn more>",
+  "body": "<3 sentences: who they are, what they achieved, why it matters today>",
+  "upsc_angle": "<GS paper number + specific syllabus topic this person connects to>",
+  "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>", "<emoji+label>"],
+  "wiki_url": "<https://en.wikipedia.org/wiki/First_Last or best available Wikipedia URL>",
+  "explore_more": [{{"label": "<source>", "url": "<URL>"}}, {{"label": "<source>", "url": "<URL>"}}]
+}}
+
+Rules:
+- Each person must be a real, verifiable individual.
+- Headlines must name the person and their achievement.
+- If a person is in today's news, mention that explicitly in the body.
+- Simple English. Explain all jargon.
+- upsc_angle must cite a GS paper and a named topic.
+- "explore_more": generate 2-3 reference links for this person. Use their Wikipedia URL, Google News search (https://news.google.com/search?q=URL_ENCODED_NAME), and a relevant domain link. URL-encode all query terms (spaces → +). Real working URLs only.
+- Return ONLY a valid JSON array. No markdown fences. No extra text.
+"""
+
+# ---------------------------------------------------------------------------
+# Topic5 prompt
+# ---------------------------------------------------------------------------
+
+_TOPIC5_PROMPT = """
+You are writing a daily "Topic5" current-affairs briefing for a 16-year-old Indian UPSC aspirant.
+
+Today's date: {date}
+
+Recent world + India news headlines (seed your entries with these where possible):
+{news_headlines}
+
+Generate ONE JSON object with exactly 6 keys, each containing a list of exactly 3 entries.
+Each entry must be genuinely relevant to current events or recent developments on {date}.
+Mix LLM-generated fresh content with timeless concepts where appropriate.
+
+Keys and their focus areas:
+- "polity":  Constitutional law, governance, elections, judiciary, panchayati raj, federalism
+- "env":     Climate change, biodiversity, pollution, disasters, green energy, COP summits
+- "science": Space, AI/tech, health breakthroughs, physics/biology discoveries, ISRO/NASA
+- "geo":     Physical geography, geopolitics, border disputes, oceans, mountains, maps
+- "history": Ancient/medieval/modern history, freedom struggle, civilisations, revisions/discoveries
+- "social":  Gender, caste, education, migration, urban issues, social movements, welfare schemes
+
+Return this exact JSON structure:
+{{
+  "polity":  [ <3 entries> ],
+  "env":     [ <3 entries> ],
+  "science": [ <3 entries> ],
+  "geo":     [ <3 entries> ],
+  "history": [ <3 entries> ],
+  "social":  [ <3 entries> ]
+}}
+
+Each entry object:
+{{
+  "tag": "<emoji + category label, e.g. '⚖️ POLITY'>",
+  "headline": "<10-word headline>",
+  "lede": "<one punchy hook for a teenager>",
+  "body": "<3 sentences: what it is, context, why it matters for UPSC>",
+  "upsc_angle": "<GS paper number + named syllabus topic>",
+  "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
+  "explore_more": [{{"label": "<source>", "url": "<URL>"}}, {{"label": "<source>", "url": "<URL>"}}]
+}}
+
+Rules:
+- Within each key, the 3 entries must vary in focus (e.g. for polity: one on Parliament, one on courts, one on elections).
+- At least 1 of the 3 entries per key should tie to the recent news headlines provided.
+- Simple English. Explain all acronyms on first use.
+- upsc_angle must cite GS paper number and a named syllabus topic.
+- "explore_more": generate 2-3 reference links. Use Google News (https://news.google.com/search?q=URL_ENCODED_QUERY), Wikipedia (https://en.wikipedia.org/wiki/Special:Search?search=URL_ENCODED_TOPIC), and PIB India (https://pib.gov.in/search/rss_gen.aspx?keyword=URL_ENCODED_TOPIC) for India-focused topics. URL-encode all query terms (spaces → +). Real working URLs only.
+- Return ONLY valid JSON. No markdown fences. No extra text.
+"""
+
+
+async def generate_culture_section(date: str, news_headlines: str, api_key: str) -> list:
+    """Call Gemini to generate 3 fresh culture entries covering diverse global domains."""
+    prompt = _CULTURE_PROMPT.format(date=date, news_headlines=news_headlines)
+    text = await _call_gemini(api_key, prompt)
+    result = json.loads(_extract_json_array(text))
+    if isinstance(result, dict):
+        result = list(result.values())[0] if result else []
+    return result
+
+
+async def generate_person_section(date: str, news_headlines: str, api_key: str) -> list:
+    """Call Gemini to generate 3 diverse Person of the Day profiles."""
+    prompt = _PERSON_PROMPT.format(date=date, news_headlines=news_headlines)
+    text = await _call_gemini(api_key, prompt)
+    result = json.loads(_extract_json_array(text))
+    if isinstance(result, dict):
+        result = list(result.values())[0] if result else []
+    return result
+
+
+async def generate_topic5_section(date: str, news_headlines: str, api_key: str) -> dict:
+    """Call Gemini to generate all 6 Topic5 keys with 3 fresh entries each."""
+    prompt = _TOPIC5_PROMPT.format(date=date, news_headlines=news_headlines)
     text = await _call_gemini(api_key, prompt)
     return json.loads(_extract_json(text))
 
