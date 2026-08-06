@@ -383,7 +383,7 @@ Return this exact JSON structure:
     "body": "<3 sentences: what happened, context, significance for India>",
     "upsc_angle": "<GS paper number + named syllabus topic>",
     "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
-    "explore_more": [{"label": "<source>", "url": "<URL>"}, {"label": "<source>", "url": "<URL>"}]
+    "explore_more": [{{"label": "<source>", "url": "<URL>"}}, {{"label": "<source>", "url": "<URL>"}}]
   }},
   "economy": {{
     "tag": "📊 INDIAN ECONOMY",
@@ -392,7 +392,7 @@ Return this exact JSON structure:
     "body": "<3 sentences: what happened, context, significance for India>",
     "upsc_angle": "<GS paper number + named syllabus topic>",
     "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
-    "explore_more": [{"label": "<source>", "url": "<URL>"}, {"label": "<source>", "url": "<URL>"}]
+    "explore_more": [{{"label": "<source>", "url": "<URL>"}}, {{"label": "<source>", "url": "<URL>"}}]
   }},
   "social": {{
     "tag": "🤝 SOCIAL ISSUES",
@@ -401,7 +401,7 @@ Return this exact JSON structure:
     "body": "<3 sentences: what happened, context, significance for India>",
     "upsc_angle": "<GS paper number + named syllabus topic>",
     "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
-    "explore_more": [{"label": "<source>", "url": "<URL>"}, {"label": "<source>", "url": "<URL>"}]
+    "explore_more": [{{"label": "<source>", "url": "<URL>"}}, {{"label": "<source>", "url": "<URL>"}}]
   }},
   "security": {{
     "tag": "🛡️ SECURITY & DEFENCE",
@@ -410,7 +410,7 @@ Return this exact JSON structure:
     "body": "<3 sentences: what happened, context, significance for India>",
     "upsc_angle": "<GS paper number + named syllabus topic>",
     "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
-    "explore_more": [{"label": "<source>", "url": "<URL>"}, {"label": "<source>", "url": "<URL>"}]
+    "explore_more": [{{"label": "<source>", "url": "<URL>"}}, {{"label": "<source>", "url": "<URL>"}}]
   }},
   "science": {{
     "tag": "🚀 SCIENCE & TECHNOLOGY",
@@ -419,7 +419,7 @@ Return this exact JSON structure:
     "body": "<3 sentences: what happened, context, significance for India>",
     "upsc_angle": "<GS paper number + named syllabus topic>",
     "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
-    "explore_more": [{"label": "<source>", "url": "<URL>"}, {"label": "<source>", "url": "<URL>"}]
+    "explore_more": [{{"label": "<source>", "url": "<URL>"}}, {{"label": "<source>", "url": "<URL>"}}]
   }},
   "environment": {{
     "tag": "🌿 ENVIRONMENT & DISASTERS",
@@ -428,7 +428,7 @@ Return this exact JSON structure:
     "body": "<3 sentences: what happened, context, significance for India>",
     "upsc_angle": "<GS paper number + named syllabus topic>",
     "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
-    "explore_more": [{"label": "<source>", "url": "<URL>"}, {"label": "<source>", "url": "<URL>"}]
+    "explore_more": [{{"label": "<source>", "url": "<URL>"}}, {{"label": "<source>", "url": "<URL>"}}]
   }}
 }}
 
