@@ -475,7 +475,7 @@ async def _call_gemini(api_key: str, prompt: str, retries: int = 3) -> str:
         except Exception as e:
             last_exc = e
             if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
-                wait = 30 * (attempt + 1)   # 30s, 60s, 90s
+                wait = [8, 15, 25][attempt]  # 8s, 15s, 25s — Vertex AI quota windows reset quickly
                 print(f"[llm] 429 rate limit — waiting {wait}s before retry {attempt+1}/{retries}")
                 await asyncio.sleep(wait)
             else:
