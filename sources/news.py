@@ -1,17 +1,17 @@
 # sources/news.py
 """
-Fetches top world-affairs stories from GNews API, prioritising:
-  1. Global headline stories (category=world) — geopolitically significant events.
-  2. India-angle stories — global events with a direct India dimension
-     (trade, diplomacy, conflict, climate, economy).
+Fetches top world-affairs stories, prioritising:
+  1. GNews API (category=world + India-angle query) — when quota is available.
+  2. RSS fallback — free, no API key, no quota. Used automatically when GNews
+     returns 429 / empty. Parses feeds from Reuters, BBC, The Hindu, and
+     Google News RSS (no auth required, standard Atom/RSS XML).
 
-Stories are deduplicated by title and merged (India-angle stories first so they
-rank higher in the rendered feed), then truncated to `count`.
-
+Stories are deduplicated by title and merged, then truncated to `count`.
 Right/left perspective fields are intentionally left empty here — Gemini fills
 them in llm.py using the raw article content as context.
 """
 import ssl
+import xml.etree.ElementTree as ET
 import truststore
 import httpx
 from typing import TypedDict
@@ -23,7 +23,7 @@ class RawStory(TypedDict):
     title: str
     description: str
     url: str
-    source: str          # e.g. "Reuters"
+    source: str
     published_at: str
 
 
@@ -48,6 +48,35 @@ _INDIA_ANGLE_QUERY = (
     "OR India BRICS OR India UN OR India defence"
 )
 
+# ---------------------------------------------------------------------------
+# RSS feed catalogue — all free, no API key required
+# Ordered by preference: most reliable / broadest coverage first.
+# Each entry: (source_label, feed_url)
+# ---------------------------------------------------------------------------
+_WORLD_RSS_FEEDS = [
+    # Google News RSS — broad world headlines, no key needed
+    ("Google News", "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-IN&gl=IN&ceid=IN:en"),
+    # Reuters world feed
+    ("Reuters", "https://feeds.reuters.com/reuters/worldNews"),
+    # BBC World
+    ("BBC News", "https://feeds.bbci.co.uk/news/world/rss.xml"),
+    # Al Jazeera
+    ("Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml"),
+]
+
+_INDIA_RSS_FEEDS = [
+    # Google News RSS — India topic
+    ("Google News India", "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-IN&gl=IN&ceid=IN:en"),
+    # The Hindu
+    ("The Hindu", "https://www.thehindu.com/news/national/?service=rss"),
+    # Times of India
+    ("Times of India", "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms"),
+]
+
+
+# ---------------------------------------------------------------------------
+# Public API
+# ---------------------------------------------------------------------------
 
 async def fetch_top_stories(
     api_key: str,
@@ -55,26 +84,37 @@ async def fetch_top_stories(
     count: int = 5,
 ) -> list[DualPerspectiveStory]:
     """
-    Fetch up to `count` world-affairs stories in two passes:
-      Pass 1 — GNews category=world  (globally significant events)
-      Pass 2 — GNews q=India-angle   (stories with an India dimension)
+    Fetch up to `count` world-affairs stories.
 
-    Stories are deduplicated by normalised title and merged, India-angle
-    stories first so they appear earlier in the rendered feed.
+    Strategy:
+      1. Try GNews API (Pass 1: category=world, Pass 2: India-angle query).
+      2. If GNews returns nothing (rate-limited / quota exhausted), fall back
+         to RSS feeds — no key required, no quota.
     """
     async with httpx.AsyncClient(timeout=15.0, verify=_SSL_CTX) as client:
-        # Pass 1: top world headlines
-        world_arts = await _fetch_gnews(
-            client, api_key, lang=lang, max_results=count, category="world"
-        )
-        # Pass 2: India-relevant global stories
-        india_arts = await _fetch_gnews(
-            client, api_key, lang=lang, max_results=count, query=_INDIA_ANGLE_QUERY
-        )
+        # ── Pass 1 & 2: GNews ──────────────────────────────────────
+        world_arts: list[dict] = []
+        india_arts: list[dict] = []
 
-    if not world_arts and not india_arts:
-        print("[news] GNews returned no articles (rate-limited or unavailable) — proceeding with Gemini-only generation")
-        return []
+        if api_key:
+            world_arts = await _fetch_gnews(
+                client, api_key, lang=lang, max_results=count, category="world"
+            )
+            india_arts = await _fetch_gnews(
+                client, api_key, lang=lang, max_results=count, query=_INDIA_ANGLE_QUERY
+            )
+
+        gnews_ok = bool(world_arts or india_arts)
+
+        # ── Fallback: RSS ──────────────────────────────────────────
+        if not gnews_ok:
+            print("[news] GNews unavailable — switching to RSS fallback")
+            world_arts = await _fetch_rss_pool(client, _WORLD_RSS_FEEDS, max_results=count + 2)
+            india_arts = await _fetch_rss_pool(client, _INDIA_RSS_FEEDS, max_results=count)
+
+        if not world_arts and not india_arts:
+            print("[news] All sources exhausted — proceeding with Gemini-only generation")
+            return []
 
     # Deduplicate: prefer India-angle articles; fill with world articles
     seen: set[str] = set()
@@ -90,9 +130,9 @@ async def fetch_top_stories(
         stories.append(DualPerspectiveStory(
             title=art["title"],
             description=art.get("description") or "",
-            url=art["url"],
-            source=art["source"]["name"],
-            published_at=art["publishedAt"],
+            url=art.get("url", ""),
+            source=art.get("source", ""),
+            published_at=art.get("published_at", ""),
             right_headline="",
             right_source="Times of India",
             left_headline="",
@@ -112,7 +152,7 @@ async def fetch_top_story(api_key: str, lang: str = "en") -> DualPerspectiveStor
 
 
 # ---------------------------------------------------------------------------
-# Internal helpers
+# GNews helpers
 # ---------------------------------------------------------------------------
 
 async def _fetch_gnews(
@@ -123,11 +163,7 @@ async def _fetch_gnews(
     category: str | None = None,
     query: str | None = None,
 ) -> list[dict]:
-    """
-    Single GNews API call.
-    Uses /top-headlines with category for broad world news,
-    or /search with a query for targeted topic searches.
-    """
+    """Single GNews API call. Returns [] on any error (incl. 429)."""
     if query:
         endpoint = "https://gnews.io/api/v4/search"
         params = {
@@ -155,6 +191,114 @@ async def _fetch_gnews(
         return []
 
 
+# ---------------------------------------------------------------------------
+# RSS helpers
+# ---------------------------------------------------------------------------
+
+async def _fetch_rss_pool(
+    client: httpx.AsyncClient,
+    feeds: list[tuple[str, str]],
+    max_results: int = 5,
+) -> list[dict]:
+    """
+    Try each RSS feed in order; return articles from the first one that
+    yields results. Returns [] only if every feed fails.
+    """
+    for source_label, feed_url in feeds:
+        try:
+            resp = await client.get(feed_url, follow_redirects=True, timeout=12.0)
+            resp.raise_for_status()
+            articles = _parse_rss(resp.text, source_label)
+            if articles:
+                print(f"[news] RSS fallback: got {len(articles)} articles from {source_label}")
+                return articles[:max_results]
+        except Exception as exc:
+            print(f"[news] RSS feed failed ({source_label}): {exc}")
+
+    return []
+
+
+def _parse_rss(xml_text: str, source_label: str) -> list[dict]:
+    """
+    Parse RSS 2.0 or Atom 1.0 XML and return a normalised list of article dicts
+    compatible with the GNews article shape expected by the rest of the pipeline.
+    """
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError as exc:
+        print(f"[news] RSS XML parse error: {exc}")
+        return []
+
+    articles: list[dict] = []
+    ns = {
+        "atom": "http://www.w3.org/2005/Atom",
+        "media": "http://search.yahoo.com/mrss/",
+    }
+
+    # ── RSS 2.0 format (<channel><item>…</item></channel>) ──────────
+    channel = root.find("channel")
+    if channel is not None:
+        for item in channel.findall("item"):
+            title = _text(item, "title")
+            desc  = _text(item, "description") or _text(item, "summary") or ""
+            link  = _text(item, "link") or _text(item, "guid") or ""
+            pub   = _text(item, "pubDate") or _text(item, "published") or ""
+
+            # Strip HTML tags from description (some feeds include markup)
+            desc = _strip_html(desc)
+
+            if title:
+                articles.append({
+                    "title":        title.strip(),
+                    "description":  desc.strip()[:400],
+                    "url":          link.strip(),
+                    "source":       source_label,
+                    "published_at": pub.strip(),
+                    # Match GNews shape so rest of pipeline is unchanged
+                    "publishedAt":  pub.strip(),
+                })
+        return articles
+
+    # ── Atom 1.0 format (<feed><entry>…</entry></feed>) ─────────────
+    if root.tag in ("{http://www.w3.org/2005/Atom}feed", "feed"):
+        for entry in root.findall("{http://www.w3.org/2005/Atom}entry"):
+            title = _text(entry, "{http://www.w3.org/2005/Atom}title")
+            desc  = (_text(entry, "{http://www.w3.org/2005/Atom}summary") or
+                     _text(entry, "{http://www.w3.org/2005/Atom}content") or "")
+            pub   = (_text(entry, "{http://www.w3.org/2005/Atom}published") or
+                     _text(entry, "{http://www.w3.org/2005/Atom}updated") or "")
+            # Atom links are in <link href="..."> elements
+            link_el = entry.find("{http://www.w3.org/2005/Atom}link")
+            link = (link_el.get("href", "") if link_el is not None else "")
+
+            desc = _strip_html(desc)
+
+            if title:
+                articles.append({
+                    "title":        title.strip(),
+                    "description":  desc.strip()[:400],
+                    "url":          link.strip(),
+                    "source":       source_label,
+                    "published_at": pub.strip(),
+                    "publishedAt":  pub.strip(),
+                })
+        return articles
+
+    return []
+
+
+def _text(el: ET.Element, tag: str) -> str:
+    """Safe text extraction from an XML element."""
+    child = el.find(tag)
+    return (child.text or "").strip() if child is not None else ""
+
+
+def _strip_html(text: str) -> str:
+    """Remove HTML tags from a string using a simple regex-free approach."""
+    import re
+    return re.sub(r"<[^>]+>", "", text).strip()
+
+
 def _normalise_title(title: str) -> str:
     """Lowercase + strip punctuation for dedup comparison."""
     return "".join(c for c in title.lower() if c.isalnum() or c.isspace()).strip()
@@ -169,6 +313,6 @@ def _extract_keywords(title: str, max_words: int = 4) -> str:
         "say", "said", "after", "over", "into", "up", "down", "his", "her",
         "their", "has", "have", "had",
     }
-    words = [w.strip(".,!?'\"") for w in title.split()]
+    words = [w.strip('.,!?\'"') for w in title.split()]
     keywords = [w for w in words if w.lower() not in stop_words and len(w) > 2]
     return " ".join(keywords[:max_words])
