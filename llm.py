@@ -673,6 +673,85 @@ async def generate_unemployment_section(
 
 
 # ---------------------------------------------------------------------------
+# Sports prompt
+# ---------------------------------------------------------------------------
+
+_SPORTS_PROMPT = """
+You are writing a daily Sports briefing for a 16-year-old Indian UPSC aspirant.
+
+Today's date: {date}
+
+Recent world news headlines (use as context for sports angles where relevant):
+{news_headlines}
+
+Generate a JSON object with exactly 3 sections:
+
+1. "mainstream" — 2 entries covering major international/Indian sports events happening RIGHT NOW
+   (cricket, football, Olympics, athletics, tennis, hockey etc.)
+2. "unexplored" — 1 entry spotlighting a niche, unusual, or emerging sport/activity that most
+   Indians have never heard of (e.g. kabaddi variants, sepak takraw, hurling, octopush, chess boxing,
+   parkour, drone racing, ultimate frisbee, capoeira, Mallakhamb, Kho-Kho internationally, etc.)
+   Rotate widely — never repeat the same sport on consecutive days.
+3. "india_sport" — 1 entry on India's specific sports achievement, policy, or athlete in focus today
+
+Return this exact JSON structure:
+{{
+  "mainstream": [
+    {{
+      "tag": "<emoji + SPORT NAME IN CAPS>",
+      "headline": "<10-word headline about today's sporting event or result>",
+      "lede": "<one punchy hook that makes a teenager excited>",
+      "body": "<3 sentences: what happened, context/stakes, India connection or global significance>",
+      "upsc_angle": "<GS paper number + named syllabus topic this connects to>",
+      "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
+      "explore_more": [{{"label": "<source>", "url": "<URL>"}}, {{"label": "<source>", "url": "<URL>"}}]
+    }}
+  ],
+  "unexplored": [
+    {{
+      "tag": "<emoji + SPORT/ACTIVITY NAME>",
+      "headline": "<10-word headline introducing this sport>",
+      "lede": "<one sentence: the 'wow factor' that makes a teenager want to try it>",
+      "body": "<3 sentences: what it is and how it's played, where it's popular globally, whether India plays it or could>",
+      "fun_fact": "<one surprising fact about this sport/activity>",
+      "upsc_angle": "<GS paper number + named syllabus topic — soft power, culture, physical education, etc.>",
+      "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
+      "explore_more": [{{"label": "<source>", "url": "<URL>"}}, {{"label": "<source>", "url": "<URL>"}}]
+    }}
+  ],
+  "india_sport": [
+    {{
+      "tag": "🇮🇳 INDIA SPORTS",
+      "headline": "<10-word headline about India's sports story today>",
+      "lede": "<one punchy sentence>",
+      "body": "<3 sentences: what happened, context, significance for Indian sports>",
+      "upsc_angle": "<GS paper number + named syllabus topic>",
+      "chips": ["<emoji+label>", "<emoji+label>", "<emoji+label>"],
+      "explore_more": [{{"label": "<source>", "url": "<URL>"}}, {{"label": "<source>", "url": "<URL>"}}]
+    }}
+  ]
+}}
+
+Rules:
+- mainstream must cover 2 DIFFERENT sports (not both cricket, not both football).
+- unexplored must be genuinely obscure to most Indians — not cricket, football, or tennis.
+- india_sport must be specifically about India (an Indian athlete, team, policy, or achievement).
+- All headlines must reflect something real and current for {date} or very recent.
+- upsc_angle must cite GS paper number and a named syllabus topic (sports policy = GS2 Social Justice; soft power = GS2 IR; physical education = GS1 Social).
+- "explore_more": 2-3 real reference links using Google News (https://news.google.com/search?q=URL_ENCODED_QUERY), Wikipedia, or official governing body websites. URL-encode all query terms (spaces → +). Real working URLs only.
+- Simple English. Explain all sports terms for non-fans.
+- Return ONLY valid JSON. No markdown fences. No extra text.
+"""
+
+
+async def generate_sports_section(date: str, news_headlines: str, api_key: str) -> dict:
+    """Generate mainstream, unexplored, and India sports entries."""
+    prompt = _SPORTS_PROMPT.format(date=date, news_headlines=news_headlines)
+    text = await _call_gemini(api_key, prompt)
+    return json.loads(_extract_json(text))
+
+
+# ---------------------------------------------------------------------------
 # Culture prompt
 # ---------------------------------------------------------------------------
 

@@ -10,7 +10,8 @@ from llm import (simplify_world_affairs, simplify_for_teen, generate_quiz,
                  generate_india_section, generate_economy_section,
                  generate_trade_trends, generate_unemployment_section,
                  generate_investment_picks, generate_culture_section,
-                 generate_person_section, generate_topic5_section)
+                 generate_person_section, generate_topic5_section,
+                 generate_sports_section)
 from schema import DailyPayload
 
 # Load Perspective country data (static reference extracted from perspective app)
@@ -72,11 +73,12 @@ async def build_daily_payload(
         print(f"[builder] ⚠️  generate_india_section failed: {exc} — using empty fallback")
         india_section = {}
 
-    # 4b. Generate dynamic culture, person, and topic5 sections concurrently
-    culture_list, person_list, topic5 = await asyncio.gather(
+    # 4b. Generate dynamic culture, person, topic5, and sports sections concurrently
+    culture_list, person_list, topic5, sports_section = await asyncio.gather(
         generate_culture_section(date=date.isoformat(), news_headlines=_all_headlines, api_key=gemini_key),
         generate_person_section(date=date.isoformat(), news_headlines=_all_headlines, api_key=gemini_key),
         generate_topic5_section(date=date.isoformat(), news_headlines=_all_headlines, api_key=gemini_key),
+        generate_sports_section(date=date.isoformat(), news_headlines=_all_headlines, api_key=gemini_key),
     )
 
     # 5. Generate trade market/industry trends using Perspective country data
@@ -168,5 +170,6 @@ async def build_daily_payload(
             "topic5": topic5,
             "quiz": {"questions": quiz_questions},
             "trade": trade_with_trends,
+            "sport": sports_section,
         },
     )

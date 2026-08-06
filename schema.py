@@ -39,6 +39,17 @@ class PersonSection(SectionContent):
     wiki_url: str
 
 
+class SportEntry(SectionContent):
+    """A single sport story card."""
+    fun_fact: str   # only present on unexplored entries; optional
+
+
+class SportSection(TypedDict):
+    mainstream:  list[SportEntry]
+    unexplored:  list[SportEntry]
+    india_sport: list[SportEntry]
+
+
 class QuizQuestion(TypedDict):
     section: str          # e.g. "culture"
     question: str
@@ -90,6 +101,7 @@ class DailySections(TypedDict):
     topic5:        dict[str, list[SectionContent]]  # changed: each key has list of 3
     quiz:          Quiz
     trade:         TradeSection
+    sport:         SportSection                     # optional — may be absent in legacy JSON
 
 
 class DailyPayload(TypedDict):

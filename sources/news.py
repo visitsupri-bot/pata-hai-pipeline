@@ -54,24 +54,52 @@ _INDIA_ANGLE_QUERY = (
 # Each entry: (source_label, feed_url)
 # ---------------------------------------------------------------------------
 _WORLD_RSS_FEEDS = [
-    # Google News RSS — broad world headlines, no key needed
-    ("Google News", "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-IN&gl=IN&ceid=IN:en"),
-    # Reuters world feed
     ("Reuters", "https://feeds.reuters.com/reuters/worldNews"),
-    # BBC World
     ("BBC News", "https://feeds.bbci.co.uk/news/world/rss.xml"),
-    # Al Jazeera
     ("Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml"),
+    # Google News filtered to geopolitics/international relations only
+    ("Google News World", "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-IN&gl=IN&ceid=IN:en"),
 ]
 
 _INDIA_RSS_FEEDS = [
-    # Google News RSS — India topic
     ("Google News India", "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-IN&gl=IN&ceid=IN:en"),
-    # The Hindu
-    ("The Hindu", "https://www.thehindu.com/news/national/?service=rss"),
-    # Times of India
+    ("The Hindu", "https://www.thehindu.com/news/national/feeder/default.rss"),
     ("Times of India", "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms"),
 ]
+
+# Keywords that signal a geopolitically significant story (score +points each)
+_SIGNIFICANCE_KEYWORDS = {
+    # High value (+3)
+    'war': 3, 'conflict': 3, 'invasion': 3, 'ceasefire': 3, 'sanctions': 3,
+    'nuclear': 3, 'missile': 3, 'coup': 3, 'crisis': 3, 'climate': 3,
+    'summit': 3, 'treaty': 3, 'election': 3, 'referendum': 3,
+    # Medium value (+2)
+    'trade': 2, 'economy': 2, 'inflation': 2, 'recession': 2, 'gdp': 2,
+    'diplomacy': 2, 'diplomatic': 2, 'bilateral': 2, 'multilateral': 2,
+    'parliament': 2, 'government': 2, 'president': 2, 'minister': 2,
+    'un ': 2, 'nato': 2, 'eu ': 2, 'g20': 2, 'g7': 2, 'brics': 2,
+    'military': 2, 'defence': 2, 'security': 2, 'protest': 2, 'strike': 2,
+    'india': 2, 'china': 2, 'russia': 2, 'us ': 2, 'ukraine': 2,
+    # Low value (+1)
+    'policy': 1, 'law': 1, 'court': 1, 'rights': 1, 'refugee': 1,
+    'migration': 1, 'energy': 1, 'oil': 1, 'gas': 1, 'food': 1,
+    'health': 1, 'pandemic': 1, 'earthquake': 1, 'flood': 1,
+    # Negative signals (-3 each — soft news, not geopolitics)
+    'ranking': -3, 'ranked': -3, 'top 100': -3, 'best cuisine': -3,
+    'scholarship': -3, 'recipe': -3, 'celebrity': -3, 'viral': -3,
+    'wedding': -3, 'death of': -3, 'found dead': -3, 'body found': -3,
+    'murder': -2, 'crime': -2, 'arrest': -2,
+}
+
+
+def _score_article(article: dict) -> int:
+    """Score an article's geopolitical significance. Higher = more relevant."""
+    text = (article.get('title', '') + ' ' + article.get('description', '')).lower()
+    score = 0
+    for keyword, points in _SIGNIFICANCE_KEYWORDS.items():
+        if keyword in text:
+            score += points
+    return score
 
 
 # ---------------------------------------------------------------------------
@@ -210,8 +238,13 @@ async def _fetch_rss_pool(
             resp.raise_for_status()
             articles = _parse_rss(resp.text, source_label)
             if articles:
-                print(f"[news] RSS fallback: got {len(articles)} articles from {source_label}")
-                return articles[:max_results]
+                # Score and sort by geopolitical significance
+                scored = sorted(articles, key=_score_article, reverse=True)
+                # Only return articles with score >= 0 (filter out pure soft news)
+                significant = [a for a in scored if _score_article(a) >= 0]
+                result = significant[:max_results] if significant else scored[:max_results]
+                print(f"[news] RSS fallback: got {len(articles)} articles from {source_label}, top {len(result)} after scoring")
+                return result
         except Exception as exc:
             print(f"[news] RSS feed failed ({source_label}): {exc}")
 
