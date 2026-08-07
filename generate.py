@@ -2,6 +2,8 @@
 import asyncio
 import datetime
 import os
+import sys
+import traceback
 from dotenv import load_dotenv
 from builder import build_daily_payload
 from uploader import upload_daily_json
@@ -26,4 +28,13 @@ async def main() -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        asyncio.run(main())
+    except KeyError as e:
+        print(f"[pata-hai] ❌ FATAL: Missing environment variable {e}. "
+              f"Ensure GNEWS_API_KEY, GEMINI_API_KEY, GCS_BUCKET_NAME are set in Cloud Run.")
+        sys.exit(1)
+    except Exception as e:
+        print(f"[pata-hai] ❌ FATAL: Unhandled exception — {e}")
+        traceback.print_exc()
+        sys.exit(1)

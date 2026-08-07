@@ -1,10 +1,21 @@
 # sources/economy.py
+import asyncio
 import ssl
 import truststore
 import httpx
 from typing import TypedDict
 
 _SSL_CTX = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+
+# Module-level flag — set when GNews returns 429 so subsequent calls are skipped
+# This conserves the 100 req/day free-tier quota across all sources in one pipeline run
+_gnews_rate_limited: bool = False
+
+
+def _set_gnews_rate_limited() -> None:
+    global _gnews_rate_limited
+    _gnews_rate_limited = True
+    print("[economy] ⚠️  GNews 429 detected — skipping remaining GNews calls to conserve quota")
 
 
 class EconomySnapshot(TypedDict):
@@ -65,7 +76,7 @@ async def fetch_economy_snapshot(gnews_key: str = "") -> EconomySnapshot:
             print(f"[economy] World Bank failed ({e}) — using fallback GDP {gdp_growth}%")
 
         # 3. World economy news (GNews search)
-        if gnews_key:
+        if gnews_key and not _gnews_rate_limited:
             try:
                 resp = await client.get(
                     "https://gnews.io/api/v4/search",
@@ -80,26 +91,30 @@ async def fetch_economy_snapshot(gnews_key: str = "") -> EconomySnapshot:
                 resp.raise_for_status()
                 world_news = resp.json().get("articles", [])
             except Exception as e:
+                if "429" in str(e):
+                    _set_gnews_rate_limited()
                 print(f"[economy] GNews world economy failed ({e})")
 
-            # 4. India economy news (GNews search) — small delay to avoid rate limit
-            import asyncio
-            await asyncio.sleep(2)
-            try:
-                resp = await client.get(
-                    "https://gnews.io/api/v4/search",
-                    params={
-                        "apikey": gnews_key,
-                        "lang": "en",
-                        "max": 3,
-                        "q": _INDIA_ECONOMY_QUERY,
-                        "sortby": "publishedAt",
-                    },
-                )
-                resp.raise_for_status()
-                india_news = resp.json().get("articles", [])
-            except Exception as e:
-                print(f"[economy] GNews India economy failed ({e})")
+            # 4. India economy news (GNews search) — skip if already rate-limited
+            if not _gnews_rate_limited:
+                await asyncio.sleep(1)
+                try:
+                    resp = await client.get(
+                        "https://gnews.io/api/v4/search",
+                        params={
+                            "apikey": gnews_key,
+                            "lang": "en",
+                            "max": 3,
+                            "q": _INDIA_ECONOMY_QUERY,
+                            "sortby": "publishedAt",
+                        },
+                    )
+                    resp.raise_for_status()
+                    india_news = resp.json().get("articles", [])
+                except Exception as e:
+                    if "429" in str(e):
+                        _set_gnews_rate_limited()
+                    print(f"[economy] GNews India economy failed ({e})")
 
     return EconomySnapshot(
         usd_inr=usd_inr,
