@@ -6,6 +6,10 @@ import pathlib
 from sources.news import fetch_top_stories
 from sources.economy import fetch_economy_snapshot
 from sources.trade import get_today_trade
+from sources.wikipedia import fetch_wikipedia_context
+from sources.culture import get_today_culture
+from sources.persons import get_today_person
+from sources.topic5 import get_today_topic5
 from llm import (simplify_world_affairs, simplify_for_teen, generate_quiz,
                  generate_india_section, generate_economy_section,
                  generate_trade_trends, generate_unemployment_section,
@@ -29,9 +33,12 @@ async def build_daily_payload(
 ) -> DailyPayload:
     """Fetch all sources, simplify via LLM, assemble and return DailyPayload."""
 
-    # 1. Fetch raw data
-    raw_stories = await fetch_top_stories(api_key=gnews_key, count=5)
-    raw_economy = await fetch_economy_snapshot(gnews_key=gnews_key)
+    # 1. Fetch news, economy, Wikipedia context, and trade concurrently
+    raw_stories, raw_economy, wiki_context = await asyncio.gather(
+        fetch_top_stories(api_key=gnews_key, count=5),
+        fetch_economy_snapshot(gnews_key=gnews_key),
+        fetch_wikipedia_context(date),
+    )
     trade = get_today_trade(date)
 
     # Build a shared headlines string to seed culture / person / topic5 generators
@@ -40,10 +47,19 @@ async def build_daily_payload(
         src = s.get("source", "")
         return src["name"] if isinstance(src, dict) else str(src)
 
-    _all_headlines = "\n".join(
+    _news_headlines = "\n".join(
         f"- {s['title']} ({_src(s)})"
         for s in (raw_stories + raw_economy.get("world_news", []) + raw_economy.get("india_news", []))[:12]
-    ) or "(none available)"
+    )
+
+    # Combine live news + Wikipedia On This Day — Wikipedia ensures culture/person/topic5
+    # always have real, date-anchored context even when GNews is rate-limited
+    _all_headlines = "\n\n".join(filter(None, [_news_headlines, wiki_context])) or "(none available)"
+
+    if wiki_context:
+        print(f"[builder] ✅ Wikipedia context loaded ({len(wiki_context)} chars)")
+    if not _news_headlines:
+        print("[builder] ⚠️  No news headlines — culture/person/topic5 seeded from Wikipedia only")
 
     # 2. Simplify all 3 world affairs stories
     world_affairs_list = []
@@ -73,13 +89,22 @@ async def build_daily_payload(
         print(f"[builder] ⚠️  generate_india_section failed: {exc} — using empty fallback")
         india_section = {}
 
-    # 4b. Generate dynamic culture, person, topic5, and sports sections concurrently
-    culture_list, person_list, topic5, sports_section = await asyncio.gather(
+    # 4b. Generate culture, person, topic5, and sports concurrently
+    # return_exceptions=True ensures one LLM failure never silently crashes the other sections
+    _gather_results = await asyncio.gather(
         generate_culture_section(date=date.isoformat(), news_headlines=_all_headlines, api_key=gemini_key),
         generate_person_section(date=date.isoformat(), news_headlines=_all_headlines, api_key=gemini_key),
         generate_topic5_section(date=date.isoformat(), news_headlines=_all_headlines, api_key=gemini_key),
         generate_sports_section(date=date.isoformat(), news_headlines=_all_headlines, api_key=gemini_key),
+        return_exceptions=True,
     )
+    _section_labels = ["culture", "person", "topic5", "sports"]
+    _bank_fallbacks = [get_today_culture(date), get_today_person(date), get_today_topic5(date), []]
+    culture_list, person_list, topic5, sports_section = [
+        (print(f"[builder] ⚠️  generate_{lbl} failed: {r} — using bank fallback") or fb)
+        if isinstance(r, Exception) else r
+        for r, lbl, fb in zip(_gather_results, _section_labels, _bank_fallbacks)
+    ]
 
     # 5. Generate trade market/industry trends using Perspective country data
     _country_snap = "\n".join(

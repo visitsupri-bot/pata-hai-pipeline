@@ -54,16 +54,30 @@ _INDIA_ANGLE_QUERY = (
 # Each entry: (source_label, feed_url)
 # ---------------------------------------------------------------------------
 _WORLD_RSS_FEEDS = [
+    # AP News — highly reliable from GCP, no geo-blocking, clean RSS 2.0
+    ("AP News", "https://rsshub.app/apnews/topics/apf-intlnews"),
+    # DW (Deutsche Welle) — GCP-friendly, strong India/Asia coverage
+    ("DW World", "https://rss.dw.com/rdf/rss-en-world"),
+    # Reuters — HTTPS, now works with ca-certificates in Docker
     ("Reuters", "https://feeds.reuters.com/reuters/worldNews"),
+    # BBC News — reliable once SSL certs are present
     ("BBC News", "https://feeds.bbci.co.uk/news/world/rss.xml"),
+    # Al Jazeera — good geopolitics coverage
     ("Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml"),
-    # Google News filtered to geopolitics/international relations only
-    ("Google News World", "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-IN&gl=IN&ceid=IN:en"),
+    # NPR World — clean RSS, no GCP restrictions
+    ("NPR World", "https://feeds.npr.org/1004/rss.xml"),
 ]
 
 _INDIA_RSS_FEEDS = [
-    ("Google News India", "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-IN&gl=IN&ceid=IN:en"),
+    # PIB India — Government of India press releases, no geo-blocking, always up
+    ("PIB India", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
+    # NDTV India — reliable RSS feed
+    ("NDTV India", "https://feeds.feedburner.com/ndtvnews-india-news"),
+    # The Hindu — strong UPSC-relevant national coverage
     ("The Hindu", "https://www.thehindu.com/news/national/feeder/default.rss"),
+    # Indian Express — GCP-friendly
+    ("Indian Express", "https://indianexpress.com/section/india/feed/"),
+    # Times of India — fallback
     ("Times of India", "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms"),
 ]
 
